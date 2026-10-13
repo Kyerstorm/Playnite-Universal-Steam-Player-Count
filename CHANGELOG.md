@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (not released yet)
+## 1.1.0 (2026-10-13)
 
 - More games from other libraries get a count. When no Steam game has the exact
   name, a looser comparison is tried that ignores accents, a release year in
