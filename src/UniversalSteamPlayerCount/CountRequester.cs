@@ -1,14 +1,13 @@
 using System;
-using System.Collections.Generic;
 using System.Threading;
 using System.Windows.Threading;
-using Playnite.SDK.Models;
 using SteamPlayerCount.Core;
 
 namespace UniversalSteamPlayerCount
 {
-    // Turns selection changes into one debounced player-count request. UI thread only.
-    public sealed class SelectionWatcher
+    // Turns "show this game" into one debounced player-count request. Shared by the top panel
+    // item and the theme element. Runs on the UI thread; Show and Refresh may be called from any.
+    public sealed class CountRequester
     {
         public static readonly TimeSpan Debounce = TimeSpan.FromMilliseconds(700);
 
@@ -20,7 +19,7 @@ namespace UniversalSteamPlayerCount
         private CancellationTokenSource pending;
         private GameInfo current;
 
-        public SelectionWatcher(
+        public CountRequester(
             Dispatcher dispatcher,
             Func<PlayerCountService> service,
             Action<PlayerCountResult> publish,
@@ -34,19 +33,20 @@ namespace UniversalSteamPlayerCount
             timer.Tick += OnTick;
         }
 
-        public void OnSelectionChanged(IList<Game> games)
+        // A null game clears the count.
+        public void Show(GameInfo game)
         {
             if (!dispatcher.CheckAccess())
             {
-                dispatcher.BeginInvoke(new Action(() => OnSelectionChanged(games)));
+                dispatcher.BeginInvoke(new Action(() => Show(game)));
                 return;
             }
 
-            current = games != null && games.Count == 1 && games[0] != null ? GameInfoFactory.From(games[0]) : null;
+            current = game;
             Restart();
         }
 
-        // Re-runs the request for the current selection, for example after a manual match.
+        // Re-runs the request for the current game, for example after a manual match.
         public void Refresh()
         {
             if (!dispatcher.CheckAccess())
@@ -58,6 +58,7 @@ namespace UniversalSteamPlayerCount
             Restart();
         }
 
+        // Stops any request without publishing anything.
         public void Stop()
         {
             timer.Stop();
@@ -66,8 +67,7 @@ namespace UniversalSteamPlayerCount
 
         private void Restart()
         {
-            timer.Stop();
-            CancelPending();
+            Stop();
             publish(PlayerCountResult.None);
             if (current != null)
             {
@@ -99,7 +99,7 @@ namespace UniversalSteamPlayerCount
             try
             {
                 var result = await service().GetAsync(game, mine.Token);
-                // The selection may have moved on while the request was running.
+                // The game may have changed while the request was running.
                 if (mine.IsCancellationRequested || !ReferenceEquals(game, current))
                 {
                     return;

@@ -20,7 +20,7 @@ namespace UniversalSteamPlayerCount
 
         private readonly Lazy<PluginServices> services;
         private readonly List<WeakReference<PlayerCountControl>> themeControls = new List<WeakReference<PlayerCountControl>>();
-        private SelectionWatcher watcher;
+        private CountRequester watcher;
         private MatchActions actions;
         private TopPanelItem topPanelItem;
         private TextBlock topPanelText;
@@ -62,7 +62,7 @@ namespace UniversalSteamPlayerCount
         {
             try
             {
-                watcher = new SelectionWatcher(
+                watcher = new CountRequester(
                     PlayniteApi.MainView.UIDispatcher,
                     () => Services.Counts,
                     Publish,
@@ -113,7 +113,9 @@ namespace UniversalSteamPlayerCount
             {
                 if (watcher != null)
                 {
-                    watcher.OnSelectionChanged(args.NewValue);
+                    // A count is shown for one game, not for a multi-selection.
+                    var games = args.NewValue;
+                    watcher.Show(games != null && games.Count == 1 && games[0] != null ? GameInfoFactory.From(games[0]) : null);
                 }
             }
             catch (Exception e)
