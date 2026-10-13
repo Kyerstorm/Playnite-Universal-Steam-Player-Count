@@ -18,6 +18,7 @@ namespace UniversalSteamPlayerCount
         private readonly DesktopView viewAtCreation;
         private int appId;
         private string playerCountText = string.Empty;
+        private string statusText = string.Empty;
         private Visibility controlVisibility = Visibility.Collapsed;
 
         public PlayerCountControl(IPlayniteAPI api, PluginSettingsViewModel settings, Func<PlayerCountService> service, ILogger logger)
@@ -52,6 +53,17 @@ namespace UniversalSteamPlayerCount
             {
                 playerCountText = value;
                 RaisePropertyChanged(nameof(PlayerCountText));
+            }
+        }
+
+        // The button's tooltip: the count with the Steam game's name.
+        public string StatusText
+        {
+            get { return statusText; }
+            set
+            {
+                statusText = value;
+                RaisePropertyChanged(nameof(StatusText));
             }
         }
 
@@ -100,8 +112,9 @@ namespace UniversalSteamPlayerCount
         {
             appId = result.HasCount ? result.AppId : 0;
             PlayerCountText = result.HasCount ? CountFormatter.Full(result.PlayerCount, CultureInfo.CurrentCulture) : string.Empty;
+            StatusText = UniversalSteamPlayerCount.StatusText.For(api.Resources, result);
             ControlVisibility = result.HasCount ? Visibility.Visible : Visibility.Collapsed;
-            settings.Settings.ShowCount(result);
+            settings.Settings.ShowCount(result, StatusText);
         }
 
         private void RaisePropertyChanged(string name)

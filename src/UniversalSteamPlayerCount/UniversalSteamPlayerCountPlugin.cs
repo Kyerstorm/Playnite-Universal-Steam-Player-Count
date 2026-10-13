@@ -16,6 +16,9 @@ namespace UniversalSteamPlayerCount
         public const string SourceName = "SteamPlayerCount";
         public const string PlayerCountControlName = "PlayerCountControl";
 
+        // Shown in the top panel in place of a count that could not be fetched.
+        private const string NoCountText = "–";
+
         private static readonly ILogger logger = LogManager.GetLogger();
 
         private readonly Lazy<PluginServices> services;
@@ -252,15 +255,16 @@ namespace UniversalSteamPlayerCount
                 return;
             }
 
-            var show = lastResult.HasCount && SettingsViewModel.Settings.ShowTopPanelItem;
+            // Without a count the item only stays for a failure: that is worth knowing, a game
+            // that is simply not on Steam is not.
+            var failed = lastResult.Status == PlayerCountStatus.Unavailable;
+            var show = (lastResult.HasCount || failed) && SettingsViewModel.Settings.ShowTopPanelItem;
             if (show)
             {
-                var count = CountFormatter.Full(lastResult.PlayerCount, CultureInfo.CurrentCulture);
-                topPanelText.Text = count;
-                topPanelItem.Title = string.Format(
-                    PlayniteApi.Resources.GetString("LOCSteamPlayerCountTopPanelTitle"),
-                    count,
-                    lastResult.SteamName);
+                topPanelText.Text = failed
+                    ? NoCountText
+                    : CountFormatter.Full(lastResult.PlayerCount, CultureInfo.CurrentCulture);
+                topPanelItem.Title = StatusText.For(PlayniteApi.Resources, lastResult);
             }
 
             topPanelItem.Visible = show;

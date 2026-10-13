@@ -34,6 +34,8 @@ takes no space for games that are not on Steam.
 - A `Button`. Its content is the current player count, formatted with the
   user's thousands separator (for example `495,050`).
 - Clicking it opens `https://steamdb.info/app/<appid>/graphs/` in the browser.
+- Its tooltip names the Steam game the count belongs to, for example
+  `495,050 playing on Steam: Dota 2`.
 - It sets no colors, fonts or sizes. It picks up the theme's own `Button` style
   and inherits font properties from the `ContentControl` that hosts it.
 - It is collapsed while a count is loading and whenever there is none: the game
@@ -76,11 +78,48 @@ All through `{PluginSettings Plugin=SteamPlayerCount, Path=<name>}`:
 | `PlayerCount` | int | The count as a number, `0` when there is none. Changes at runtime. |
 | `PlayerCountText` | string | The count with the user's thousands separator, for example `495,050`. Empty when there is none. |
 | `PlayerCountCompactText` | string | The count in short form, for example `495K` or `1.2M`. Empty when there is none. |
-| `SteamName` | string | The name of the matched Steam game. Empty when there is no count. |
-| `SteamAppId` | int | The matched Steam app id, `0` when there is no count. |
+| `SteamName` | string | The name of the matched Steam game. Empty when the game is not matched. |
+| `SteamAppId` | int | The matched Steam app id, `0` when the game is not matched. |
+| `PlayerCountStatus` | string | Why there is or is not a count: `None`, `Loading`, `Available`, `NoMatch`, `NoData` or `Unavailable`. See below. |
+| `PlayerCountStatusText` | string | The same as one translated sentence, for a tooltip. Empty for `None`. |
+| `PlayerCountLoading` | bool | A request for the selected game is on its way. |
 | `EnableThemeControl` | bool | User setting: show the count inside the theme. Default on. |
 | `ShowTopPanelItem` | bool | User setting: also show the count in the top panel. Default off. |
 | `EnableNonSteamMatching` | bool | User setting: match games from other libraries to Steam. Default on. |
+
+## Showing why there is no count
+
+The element itself stays collapsed without a count. A theme that wants to say
+why can use `PlayerCountStatus`:
+
+| Value | Meaning |
+|---|---|
+| `None` | No game is selected, or the theme element is turned off. |
+| `Loading` | The count has been asked for and is not here yet. |
+| `Available` | A count is shown. `PlayerCountAvailable` is `True`. |
+| `NoMatch` | The game is not matched to a Steam game. |
+| `NoData` | The game is on Steam, but Steam reports no player count for it. |
+| `Unavailable` | Steam could not be reached or asked for fewer requests. |
+
+For example, a small note when Steam could not be reached:
+
+```xml
+<TextBlock Text="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountStatusText}">
+    <TextBlock.Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountStatus, FallbackValue=None}" Value="Unavailable">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </TextBlock.Style>
+</TextBlock>
+```
+
+Like the other values, the status is filled in by the element, so the element
+has to be in the view. This markup has not yet been run in a theme.
 
 ## Drawing the number yourself
 

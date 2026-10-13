@@ -138,7 +138,64 @@ namespace SteamPlayerCount.Tests
         [Fact]
         public async Task A_null_game_has_no_count()
         {
-            Assert.False((await Service().GetAsync(null, CancellationToken.None)).HasCount);
+            var result = await Service().GetAsync(null, CancellationToken.None);
+
+            Assert.False(result.HasCount);
+            Assert.Equal(PlayerCountStatus.None, result.Status);
+        }
+
+        [Fact]
+        public async Task A_count_has_the_status_Available()
+        {
+            var result = await Service().GetAsync(Games.Steam("570"), CancellationToken.None);
+
+            Assert.Equal(PlayerCountStatus.Available, result.Status);
+        }
+
+        [Fact]
+        public async Task A_game_without_a_steam_match_has_the_status_NoMatch()
+        {
+            var result = await Service().GetAsync(Games.Gog("Obscure"), CancellationToken.None);
+
+            Assert.Equal(PlayerCountStatus.NoMatch, result.Status);
+            Assert.Equal(0, result.AppId);
+        }
+
+        [Theory]
+        [InlineData(SearchStatus.Failed)]
+        [InlineData(SearchStatus.RateLimited)]
+        public async Task A_search_that_did_not_work_has_the_status_Unavailable(SearchStatus status)
+        {
+            search.Handler = term => status == SearchStatus.Failed ? SearchOutcome.Failed() : SearchOutcome.RateLimited();
+
+            var result = await Service().GetAsync(Games.Gog("Prey"), CancellationToken.None);
+
+            Assert.False(result.HasCount);
+            Assert.Equal(PlayerCountStatus.Unavailable, result.Status);
+        }
+
+        [Fact]
+        public async Task No_data_keeps_the_matched_steam_game()
+        {
+            counts.Handler = appId => CountOutcome.NoData();
+
+            var result = await Service().GetAsync(Games.Steam("570", "Dota 2"), CancellationToken.None);
+
+            Assert.False(result.HasCount);
+            Assert.Equal(PlayerCountStatus.NoData, result.Status);
+            Assert.Equal(570, result.AppId);
+            Assert.Equal("Dota 2", result.SteamName);
+        }
+
+        [Fact]
+        public async Task A_failed_fetch_has_the_status_Unavailable_and_keeps_the_matched_steam_game()
+        {
+            counts.Handler = appId => CountOutcome.Failed();
+
+            var result = await Service().GetAsync(Games.Steam("570", "Dota 2"), CancellationToken.None);
+
+            Assert.Equal(PlayerCountStatus.Unavailable, result.Status);
+            Assert.Equal(570, result.AppId);
         }
     }
 }

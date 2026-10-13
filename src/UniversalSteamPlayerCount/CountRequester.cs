@@ -68,11 +68,14 @@ namespace UniversalSteamPlayerCount
         private void Restart()
         {
             Stop();
-            publish(PlayerCountResult.None);
-            if (current != null)
+            if (current == null)
             {
-                timer.Start();
+                publish(PlayerCountResult.None);
+                return;
             }
+
+            publish(PlayerCountResult.Loading);
+            timer.Start();
         }
 
         private void CancelPending()

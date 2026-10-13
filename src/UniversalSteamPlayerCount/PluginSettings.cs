@@ -19,6 +19,9 @@ namespace UniversalSteamPlayerCount
         private string playerCountCompactText = string.Empty;
         private string steamName = string.Empty;
         private int steamAppId;
+        private string playerCountStatus = nameof(SteamPlayerCount.Core.PlayerCountStatus.None);
+        private string playerCountStatusText = string.Empty;
+        private bool playerCountLoading;
 
         public bool EnableNonSteamMatching
         {
@@ -117,20 +120,61 @@ namespace UniversalSteamPlayerCount
             }
         }
 
+        // The PlayerCountStatus name: None, Loading, Available, NoMatch, NoData or Unavailable.
+        [DontSerialize]
+        public string PlayerCountStatus
+        {
+            get { return playerCountStatus; }
+            set
+            {
+                playerCountStatus = value;
+                OnPropertyChanged(nameof(PlayerCountStatus));
+            }
+        }
+
+        [DontSerialize]
+        public string PlayerCountStatusText
+        {
+            get { return playerCountStatusText; }
+            set
+            {
+                playerCountStatusText = value;
+                OnPropertyChanged(nameof(PlayerCountStatusText));
+            }
+        }
+
+        [DontSerialize]
+        public bool PlayerCountLoading
+        {
+            get { return playerCountLoading; }
+            set
+            {
+                playerCountLoading = value;
+                OnPropertyChanged(nameof(PlayerCountLoading));
+            }
+        }
+
         // The flag goes last, so a theme that reacts to it finds the other values already set.
-        public void ShowCount(PlayerCountResult result)
+        public void ShowCount(PlayerCountResult result, string statusText)
         {
             var culture = CultureInfo.CurrentCulture;
             PlayerCount = result.HasCount ? result.PlayerCount : 0;
             PlayerCountText = result.HasCount ? CountFormatter.Full(result.PlayerCount, culture) : string.Empty;
             PlayerCountCompactText = result.HasCount ? CountFormatter.Compact(result.PlayerCount, culture) : string.Empty;
-            SteamName = result.HasCount ? result.SteamName ?? string.Empty : string.Empty;
-            SteamAppId = result.HasCount ? result.AppId : 0;
+            // Known whenever the game is matched, also when Steam has no count for it.
+            SteamName = result.AppId > 0 ? result.SteamName ?? string.Empty : string.Empty;
+            SteamAppId = result.AppId;
+            PlayerCountStatus = result.Status.ToString();
+            PlayerCountStatusText = statusText ?? string.Empty;
+            PlayerCountLoading = result.Status == SteamPlayerCount.Core.PlayerCountStatus.Loading;
             PlayerCountAvailable = result.HasCount;
         }
 
         public void CopyRuntimeStateFrom(PluginSettings other)
         {
+            PlayerCountStatus = other.PlayerCountStatus;
+            PlayerCountStatusText = other.PlayerCountStatusText;
+            PlayerCountLoading = other.PlayerCountLoading;
             PlayerCount = other.PlayerCount;
             PlayerCountText = other.PlayerCountText;
             PlayerCountCompactText = other.PlayerCountCompactText;

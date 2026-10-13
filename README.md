@@ -18,7 +18,10 @@ It is a successor to the player-count part of darklinkpower's
   [docs/theme-integration.md](docs/theme-integration.md) to add it.
 - **Top panel (off by default):** turn on "Also show the player count in the
   top panel" in the extension settings if your theme does not support the
-  extension. It works on any theme.
+  extension. It works on any theme. When Steam cannot be reached it shows a
+  dash, with the reason in its tooltip.
+
+Hover over the count to see which Steam game it belongs to.
 
 ## How a non-Steam game is matched
 

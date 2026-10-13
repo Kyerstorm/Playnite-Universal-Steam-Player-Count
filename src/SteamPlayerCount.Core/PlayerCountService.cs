@@ -33,7 +33,9 @@ namespace SteamPlayerCount.Core
             var resolved = await resolver.ResolveAsync(game, ct).ConfigureAwait(false);
             if (resolved.Status != ResolveStatus.Resolved)
             {
-                return PlayerCountResult.None;
+                return PlayerCountResult.Without(resolved.Status == ResolveStatus.NoMatch
+                    ? PlayerCountStatus.NoMatch
+                    : PlayerCountStatus.Unavailable);
             }
 
             CountOutcome outcome;
@@ -42,9 +44,16 @@ namespace SteamPlayerCount.Core
                 outcome = await WaitWithCancellation(GetOrStartFetch(resolved.AppId), ct).ConfigureAwait(false);
             }
 
-            return outcome.Status == CountStatus.Success
-                ? new PlayerCountResult(resolved.AppId, resolved.SteamName ?? game.Name, outcome.PlayerCount)
-                : PlayerCountResult.None;
+            var steamName = resolved.SteamName ?? game.Name;
+            if (outcome.Status == CountStatus.Success)
+            {
+                return new PlayerCountResult(resolved.AppId, steamName, outcome.PlayerCount);
+            }
+
+            return PlayerCountResult.Without(
+                outcome.Status == CountStatus.NoData ? PlayerCountStatus.NoData : PlayerCountStatus.Unavailable,
+                resolved.AppId,
+                steamName);
         }
 
         private Task<CountOutcome> GetOrStartFetch(int appId)

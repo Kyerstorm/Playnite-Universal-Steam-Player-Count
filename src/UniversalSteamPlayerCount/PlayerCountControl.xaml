@@ -5,5 +5,6 @@
     <!-- No colors, fonts or sizes here: the hosting theme styles the button. -->
     <Button Visibility="{Binding ControlVisibility}"
             Command="{Binding OpenSteamDbCommand}"
-            Content="{Binding PlayerCountText}" />
+            Content="{Binding PlayerCountText}"
+            ToolTip="{Binding StatusText}" />
 </pn:PluginUserControl>
