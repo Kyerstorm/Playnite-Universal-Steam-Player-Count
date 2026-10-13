@@ -1,0 +1,9 @@
+AddonId: UniversalSteamPlayerCount_aa33d12d-49ed-42b6-86eb-d96efe1ccbb3
+Type: Generic
+Name: Universal Steam Player Count
+Author: Kyerstorm
+ShortDescription: Shows how many people are playing the selected game on Steam right now, also for games from other libraries.
+Description: Shows how many people are playing the selected game on Steam right now. Works for Steam games and for games from other libraries (GOG, Epic and so on) that also exist on Steam. The count appears inside themes that support the extension, or in the top panel on any theme. No Steam account or API key is used.
+InstallerManifestUrl: https://raw.githubusercontent.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/main/manifests/installer.yaml
+SourceUrl: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count
+IconUrl: https://raw.githubusercontent.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/main/src/UniversalSteamPlayerCount/icon.png

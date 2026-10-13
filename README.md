@@ -91,6 +91,16 @@ use these to draw the number itself instead of showing the button.
 Matches are stored in `matches.json` in the extension's data folder. No Steam
 account or API key is used.
 
+## Languages
+
+English, plus Spanish, German and French. The three translations are machine
+translations and have not been checked by a native speaker; corrections are
+welcome. The files are in `src/UniversalSteamPlayerCount/Localization`.
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Building
 
 ```powershell

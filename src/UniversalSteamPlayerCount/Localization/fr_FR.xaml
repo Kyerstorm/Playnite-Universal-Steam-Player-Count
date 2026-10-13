@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Machine translation, not yet checked by a native speaker. Corrections are welcome. -->
+    <sys:String x:Key="LOCSteamPlayerCountName">Steam Player Count</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountTopPanelTitle">{0} en jeu sur Steam : {1}</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusLoading">Récupération du nombre de joueurs Steam…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusNoMatch">Ce jeu n'est associé à aucun jeu Steam.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusNoData">Steam n'a pas de nombre de joueurs pour ce jeu.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusUnavailable">Impossible de joindre Steam. Une nouvelle tentative sera faite.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Afficher le nombre de joueurs Steam pour les jeux d'autres bibliothèques (GOG, Epic, etc.)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Afficher aussi le nombre de joueurs dans le panneau supérieur (à utiliser si votre thème ne prend pas en charge l'extension)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Afficher le nombre de joueurs dans le thème (le thème doit prendre en charge l'extension)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Associer à Steam en arrière-plan les jeux nouvellement ajoutés (sinon, un jeu est associé la première fois que vous le sélectionnez)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuMatch">Associer à un jeu Steam…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuExclude">Marquer comme absent de Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuReset">Réinitialiser l'association Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuBulk">Associer les jeux non associés</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuReview">Vérifier les associations Steam…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewTitle">Associations Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">Filtrer</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewOnlyAttention">Afficher uniquement les jeux à vérifier : introuvables, pas encore recherchés ou associés par un nom proche</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnGame">Jeu</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnLibrary">Bibliothèque</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnMatch">Association</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnSteamGame">Jeu Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnAppId">ID d'application</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewSummary">{0} jeux affichés sur {1}</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewClose">Fermer</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindSteamLibrary">Bibliothèque Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindManual">Choisi par vous</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindExcluded">Marqué comme absent de Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindSteamLink">Lien Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindNameSearch">Même nom</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindLooseNameSearch">Nom proche</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindNotFound">Introuvable</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindNotSearched">Pas encore recherché</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindDisabled">L'association est désactivée</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMatchDialogCaption">Choisissez le jeu Steam pour {0}</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkProgress">Association des jeux à Steam…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkResult">Association Steam terminée : {0} associés, {1} introuvables, {2} en échec.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkRateLimited">L'association Steam s'est arrêtée parce que Steam a demandé moins de requêtes. {0} associés, {1} introuvables, {2} en échec. Relancez-la plus tard.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkNothing">Il n'y a aucun jeu non associé.</sys:String>
+</ResourceDictionary>

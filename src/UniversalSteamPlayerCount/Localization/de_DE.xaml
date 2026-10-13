@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Machine translation, not yet checked by a native speaker. Corrections are welcome. -->
+    <sys:String x:Key="LOCSteamPlayerCountName">Steam Player Count</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountTopPanelTitle">{0} spielen auf Steam: {1}</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusLoading">Steam-Spielerzahl wird abgerufen…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusNoMatch">Dieses Spiel ist keinem Steam-Spiel zugeordnet.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusNoData">Steam hat für dieses Spiel keine Spielerzahl.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountStatusUnavailable">Steam ist nicht erreichbar. Die Spielerzahl wird erneut abgerufen.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Steam-Spielerzahlen auch für Spiele aus anderen Bibliotheken anzeigen (GOG, Epic usw.)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Spielerzahl zusätzlich in der oberen Leiste anzeigen (falls das Theme die Erweiterung nicht unterstützt)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Spielerzahl im Theme anzeigen (das Theme muss die Erweiterung unterstützen)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Neu hinzugefügte Spiele im Hintergrund Steam zuordnen (sonst wird ein Spiel beim ersten Auswählen zugeordnet)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuMatch">Steam-Spiel zuordnen…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuExclude">Als nicht auf Steam markieren</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuReset">Steam-Zuordnung zurücksetzen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuBulk">Nicht zugeordnete Spiele zuordnen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMenuReview">Steam-Zuordnungen prüfen…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewTitle">Steam-Zuordnungen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">Filter</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewOnlyAttention">Nur Spiele anzeigen, die einen Blick wert sind: nicht gefunden, noch nicht gesucht oder über einen ähnlichen Namen zugeordnet</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnGame">Spiel</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnLibrary">Bibliothek</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnMatch">Zuordnung</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnSteamGame">Steam-Spiel</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewColumnAppId">App-ID</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewSummary">{0} von {1} Spielen angezeigt</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewClose">Schließen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindSteamLibrary">Steam-Bibliothek</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindManual">Von dir gewählt</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindExcluded">Als nicht auf Steam markiert</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindSteamLink">Steam-Link</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindNameSearch">Gleicher Name</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindLooseNameSearch">Ähnlicher Name</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindNotFound">Nicht gefunden</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindNotSearched">Noch nicht gesucht</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountKindDisabled">Zuordnung ist ausgeschaltet</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountMatchDialogCaption">Steam-Spiel für {0} wählen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkProgress">Spiele werden Steam zugeordnet…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkResult">Steam-Zuordnung abgeschlossen: {0} zugeordnet, {1} nicht gefunden, {2} fehlgeschlagen.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkRateLimited">Die Steam-Zuordnung wurde angehalten, weil Steam weniger Anfragen verlangt hat. {0} zugeordnet, {1} nicht gefunden, {2} fehlgeschlagen. Später erneut ausführen.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountBulkNothing">Es gibt keine nicht zugeordneten Spiele.</sys:String>
+</ResourceDictionary>
