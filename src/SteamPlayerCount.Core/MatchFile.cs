@@ -34,6 +34,10 @@ namespace SteamPlayerCount.Core
 
         [DataMember]
         public string CheckedUtc { get; set; }
+
+        // Absent in files written before looser matching; reads as 0.
+        [DataMember]
+        public int MatcherVersion { get; set; }
     }
 
     public sealed class MatchFile : IDisposable
@@ -110,6 +114,7 @@ namespace SteamPlayerCount.Core
                     SteamName = item.SteamName,
                     Source = (MatchSource)item.Source,
                     CheckedUtc = checkedUtc.ToUniversalTime(),
+                    MatcherVersion = item.MatcherVersion,
                 };
             }
 
@@ -158,6 +163,7 @@ namespace SteamPlayerCount.Core
                             SteamName = pair.Value.SteamName,
                             Source = (int)pair.Value.Source,
                             CheckedUtc = pair.Value.CheckedUtc.ToUniversalTime().ToString("o", CultureInfo.InvariantCulture),
+                            MatcherVersion = pair.Value.MatcherVersion,
                         });
                     }
 

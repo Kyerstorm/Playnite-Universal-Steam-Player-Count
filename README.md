@@ -27,8 +27,12 @@ In order, the first that applies:
 1. A match you chose by hand.
 2. A Steam store or community link in the game's links.
 3. A saved earlier search result.
-4. A search of the Steam store by name. Only an exact name match is accepted,
-   and only if exactly one Steam game has that name.
+4. A search of the Steam store by name. An exact name match is accepted if
+   exactly one Steam game has that name. If no Steam game has the exact name,
+   a looser comparison is tried that ignores accents ("Pokémon"), a release
+   year in brackets ("Tomb Raider (2013)"), edition suffixes ("Game of the Year
+   Edition", "Director's Cut") and roman numerals ("II" and "2"). It is also
+   only accepted when exactly one Steam game fits.
 
 Right-click a game and open **Steam Player Count** to:
 

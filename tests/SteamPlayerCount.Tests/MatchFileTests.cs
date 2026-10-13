@@ -65,6 +65,32 @@ namespace SteamPlayerCount.Tests
         }
 
         [Fact]
+        public void The_matcher_version_survives_a_save_and_load()
+        {
+            var id = Guid.NewGuid();
+            var store = new MatchStore();
+            store.Set(id, new MatchEntry { AppId = 7, Source = MatchSource.LooseNameSearch, CheckedUtc = clock.UtcNow, MatcherVersion = 2 });
+
+            Assert.True(File_().Save(store));
+            var loaded = File_().Load().Snapshot();
+
+            Assert.Equal(MatchSource.LooseNameSearch, loaded[id].Source);
+            Assert.Equal(2, loaded[id].MatcherVersion);
+        }
+
+        [Fact]
+        public void An_entry_saved_before_matcher_versions_loads_as_version_zero()
+        {
+            var id = Guid.NewGuid();
+            WriteRaw(@"{""SchemaVersion"":1,""Entries"":[{""GameId"":""" + id + @""",""AppId"":null,""SteamName"":null,""Source"":3,""CheckedUtc"":""2026-01-01T00:00:00.0000000Z""}]}");
+
+            var loaded = File_().Load().Snapshot();
+
+            Assert.Equal(MatchSource.NotFound, loaded[id].Source);
+            Assert.Equal(0, loaded[id].MatcherVersion);
+        }
+
+        [Fact]
         public void Saving_twice_replaces_the_file_and_leaves_no_temp_file()
         {
             var store = new MatchStore();

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -42,6 +43,9 @@ namespace SteamPlayerCount.Core
     {
         public static readonly Guid SteamLibraryPluginId = new Guid("cb91dfc9-b977-43bf-8e70-55f46e410fab");
         public static readonly TimeSpan NotFoundRetryAfter = TimeSpan.FromDays(30);
+
+        // Raise when name matching finds more than before, so saved "not found" results are tried again.
+        public const int MatcherVersion = 2;
 
         private static readonly Regex SteamLinkRegex = new Regex(
             @"https?://(?:store\.steampowered|steamcommunity)\.com/app/(\d+)",
@@ -120,6 +124,21 @@ namespace SteamPlayerCount.Core
         private async Task<ResolveResult> SearchAndStoreCoreAsync(GameInfo game)
         {
             var outcome = await search.SearchAsync(game.Name, CancellationToken.None).ConfigureAwait(false);
+            if (outcome.Status == SearchStatus.Success && NameMatcher.Find(game.Name, outcome.Candidates) == null)
+            {
+                // "Tomb Raider (2013)" or "... Game of the Year Edition" can find nothing under the full name.
+                var simpler = LooseNameNormalizer.SearchTerm(game.Name);
+                if (GameNameNormalizer.Normalize(simpler) != GameNameNormalizer.Normalize(game.Name))
+                {
+                    var first = outcome.Candidates;
+                    outcome = await search.SearchAsync(simpler, CancellationToken.None).ConfigureAwait(false);
+                    if (outcome.Status == SearchStatus.Success)
+                    {
+                        outcome = SearchOutcome.Success(first.Concat(outcome.Candidates));
+                    }
+                }
+            }
+
             if (outcome.Status == SearchStatus.RateLimited)
             {
                 return ResolveResult.RateLimited;
@@ -138,16 +157,21 @@ namespace SteamPlayerCount.Core
                 return manual;
             }
 
-            var match = StrictNameMatcher.FindMatch(game.Name, outcome.Candidates);
+            var match = NameMatcher.Find(game.Name, outcome.Candidates);
             store.Set(game.Id, new MatchEntry
             {
-                AppId = match == null ? (int?)null : match.AppId,
-                SteamName = match == null ? null : match.Name,
-                Source = match == null ? MatchSource.NotFound : MatchSource.NameSearch,
+                AppId = match == null ? (int?)null : match.Candidate.AppId,
+                SteamName = match == null ? null : match.Candidate.Name,
+                Source = match == null
+                    ? MatchSource.NotFound
+                    : match.IsLoose ? MatchSource.LooseNameSearch : MatchSource.NameSearch,
                 CheckedUtc = clock.UtcNow,
+                MatcherVersion = MatcherVersion,
             });
 
-            return match == null ? ResolveResult.NoMatch : ResolveResult.Resolved(match.AppId, match.Name);
+            return match == null
+                ? ResolveResult.NoMatch
+                : ResolveResult.Resolved(match.Candidate.AppId, match.Candidate.Name);
         }
 
         private static bool TryResolveManual(MatchEntry entry, out ResolveResult result)
@@ -201,13 +225,19 @@ namespace SteamPlayerCount.Core
             }
 
             // 4. Saved search result.
-            if (hasEntry && entry.Source == MatchSource.NameSearch && entry.AppId.HasValue)
+            if (hasEntry &&
+                (entry.Source == MatchSource.NameSearch || entry.Source == MatchSource.LooseNameSearch) &&
+                entry.AppId.HasValue)
             {
                 result = ResolveResult.Resolved(entry.AppId.Value, entry.SteamName);
                 return true;
             }
 
-            if (hasEntry && entry.Source == MatchSource.NotFound && clock.UtcNow - entry.CheckedUtc < NotFoundRetryAfter)
+            // A miss from an older, stricter matcher is worth one more search.
+            if (hasEntry &&
+                entry.Source == MatchSource.NotFound &&
+                entry.MatcherVersion >= MatcherVersion &&
+                clock.UtcNow - entry.CheckedUtc < NotFoundRetryAfter)
             {
                 result = ResolveResult.NoMatch;
                 return true;

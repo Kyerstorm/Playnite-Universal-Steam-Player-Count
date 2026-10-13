@@ -20,7 +20,86 @@ namespace SteamPlayerCount.Tests
 
         private MatchEntry Entry(MatchSource source, int? appId)
         {
-            return new MatchEntry { AppId = appId, SteamName = "Saved", Source = source, CheckedUtc = clock.UtcNow };
+            return new MatchEntry
+            {
+                AppId = appId,
+                SteamName = "Saved",
+                Source = source,
+                CheckedUtc = clock.UtcNow,
+                MatcherVersion = AppIdResolver.MatcherVersion,
+            };
+        }
+
+        [Fact]
+        public async Task Step4_saved_loose_match_is_reused()
+        {
+            var game = Games.Gog("Dishonored");
+            store.Set(game.Id, Entry(MatchSource.LooseNameSearch, 205100));
+
+            var result = await Resolver().ResolveAsync(game, CancellationToken.None);
+
+            Assert.Equal(205100, result.AppId);
+            Assert.Equal(0, search.Calls);
+        }
+
+        [Fact]
+        public async Task Step4_recent_not_found_from_an_older_matcher_is_searched_again()
+        {
+            var game = Games.Gog("Pokemon Quest");
+            var old = Entry(MatchSource.NotFound, null);
+            old.MatcherVersion = 0;
+            store.Set(game.Id, old);
+            SearchReturns(new SteamCandidate(7, "Pokémon Quest", "app"));
+
+            var result = await Resolver().ResolveAsync(game, CancellationToken.None);
+
+            Assert.Equal(7, result.AppId);
+            Assert.Equal(1, search.Calls);
+        }
+
+        [Fact]
+        public async Task Step5_loose_search_hit_is_stored_as_LooseNameSearch()
+        {
+            var game = Games.Gog("Pokemon Quest");
+            SearchReturns(new SteamCandidate(7, "Pokémon Quest", "app"));
+
+            var result = await Resolver().ResolveAsync(game, CancellationToken.None);
+
+            Assert.Equal(ResolveStatus.Resolved, result.Status);
+            Assert.Equal("Pokémon Quest", result.SteamName);
+            MatchEntry saved;
+            Assert.True(store.TryGet(game.Id, out saved));
+            Assert.Equal(MatchSource.LooseNameSearch, saved.Source);
+            Assert.Equal(7, saved.AppId);
+            Assert.Equal(AppIdResolver.MatcherVersion, saved.MatcherVersion);
+        }
+
+        [Fact]
+        public async Task Step5_a_miss_is_searched_again_without_the_year_and_edition()
+        {
+            var game = Games.Gog("Tomb Raider (2013) - Game of the Year Edition");
+            search.Handler = term => term == "tomb raider"
+                ? SearchOutcome.Success(new[] { new SteamCandidate(203160, "Tomb Raider", "app") })
+                : SearchOutcome.Success(new SteamCandidate[0]);
+
+            var result = await Resolver().ResolveAsync(game, CancellationToken.None);
+
+            Assert.Equal(203160, result.AppId);
+            Assert.Equal(2, search.Calls);
+        }
+
+        [Fact]
+        public async Task Step5_a_rate_limited_second_search_stores_nothing()
+        {
+            var game = Games.Gog("Tomb Raider (2013)");
+            search.Handler = term => term == "tomb raider"
+                ? SearchOutcome.RateLimited()
+                : SearchOutcome.Success(new SteamCandidate[0]);
+
+            var result = await Resolver().ResolveAsync(game, CancellationToken.None);
+
+            Assert.Equal(ResolveStatus.RateLimited, result.Status);
+            Assert.Empty(store.Snapshot());
         }
 
         private void SearchReturns(params SteamCandidate[] candidates)

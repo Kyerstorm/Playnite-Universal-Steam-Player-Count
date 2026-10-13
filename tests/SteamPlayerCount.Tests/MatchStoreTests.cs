@@ -25,6 +25,7 @@ namespace SteamPlayerCount.Tests
             Assert.Equal(2, (int)MatchSource.NameSearch);
             Assert.Equal(3, (int)MatchSource.NotFound);
             Assert.Equal(4, (int)MatchSource.ManualExcluded);
+            Assert.Equal(5, (int)MatchSource.LooseNameSearch);
         }
 
         [Fact]
