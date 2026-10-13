@@ -255,7 +255,7 @@ namespace UniversalSteamPlayerCount
             var show = lastResult.HasCount && SettingsViewModel.Settings.ShowTopPanelItem;
             if (show)
             {
-                var count = lastResult.PlayerCount.ToString("N0", CultureInfo.CurrentCulture);
+                var count = CountFormatter.Full(lastResult.PlayerCount, CultureInfo.CurrentCulture);
                 topPanelText.Text = count;
                 topPanelItem.Title = string.Format(
                     PlayniteApi.Resources.GetString("LOCSteamPlayerCountTopPanelTitle"),

@@ -99,9 +99,9 @@ namespace UniversalSteamPlayerCount
         private void Show(PlayerCountResult result)
         {
             appId = result.HasCount ? result.AppId : 0;
-            PlayerCountText = result.HasCount ? result.PlayerCount.ToString("N0", CultureInfo.CurrentCulture) : string.Empty;
+            PlayerCountText = result.HasCount ? CountFormatter.Full(result.PlayerCount, CultureInfo.CurrentCulture) : string.Empty;
             ControlVisibility = result.HasCount ? Visibility.Visible : Visibility.Collapsed;
-            settings.Settings.PlayerCountAvailable = result.HasCount;
+            settings.Settings.ShowCount(result);
         }
 
         private void RaisePropertyChanged(string name)

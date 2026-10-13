@@ -73,9 +73,44 @@ All through `{PluginSettings Plugin=SteamPlayerCount, Path=<name>}`:
 | Path | Type | Meaning |
 |---|---|---|
 | `PlayerCountAvailable` | bool | A count is being shown for the selected game. Changes at runtime. |
+| `PlayerCount` | int | The count as a number, `0` when there is none. Changes at runtime. |
+| `PlayerCountText` | string | The count with the user's thousands separator, for example `495,050`. Empty when there is none. |
+| `PlayerCountCompactText` | string | The count in short form, for example `495K` or `1.2M`. Empty when there is none. |
+| `SteamName` | string | The name of the matched Steam game. Empty when there is no count. |
+| `SteamAppId` | int | The matched Steam app id, `0` when there is no count. |
 | `EnableThemeControl` | bool | User setting: show the count inside the theme. Default on. |
 | `ShowTopPanelItem` | bool | User setting: also show the count in the top panel. Default off. |
 | `EnableNonSteamMatching` | bool | User setting: match games from other libraries to Steam. Default on. |
+
+## Drawing the number yourself
+
+The element is a `Button`. A theme that wants plain text, the short form, or
+the Steam name next to the number can bind to the values instead of showing the
+button. The values are filled in by the element, so it still has to be in the
+view; keep it collapsed:
+
+```xml
+<StackPanel>
+    <StackPanel.Style>
+        <Style TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountAvailable, FallbackValue=False}" Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </StackPanel.Style>
+    <!-- Fetches the count and fills the values below; not shown -->
+    <ContentControl x:Name="SteamPlayerCount_PlayerCountControl" Focusable="False" Visibility="Collapsed" />
+    <TextBlock Text="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountCompactText}"
+               ToolTip="{PluginSettings Plugin=SteamPlayerCount, Path=SteamName}" />
+    <TextBlock Text="Playing Now" />
+</StackPanel>
+```
+
+This has not yet been run in a theme. It relies on the same behaviour as the
+caption example above: Playnite gives a collapsed element its game.
 
 To show something only when the extension is installed:
 
@@ -211,13 +246,13 @@ Then restart Playnite (themes load at startup) and check each setup:
   the element that sets the flag sits inside it. This works because Playnite
   gives the element its game even while its parent is collapsed. Laylu relies on
   exactly this with NewsViewer.
-- `PlayerCountAvailable` is one flag shared by every copy of the element. A
-  theme that hosts the element in several views sees the same value in all of
-  them.
+- `PlayerCountAvailable` and the other runtime values are shared by every copy
+  of the element. A theme that hosts the element in several views sees the same
+  values in all of them.
 - In Desktop mode each copy of the element only updates while the view it was
   created in is the active one, so a hidden view does not make requests.
 - Fullscreen themes can host the element with the same `x:Name`. That has not
   been tested.
 - The element is a `Button`, so it follows the theme's button style. A theme
   that wants the number to look like plain text should style buttons inside
-  that `ContentControl` accordingly.
+  that `ContentControl` accordingly, or draw the number itself (see above).

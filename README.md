@@ -56,7 +56,13 @@ when there is no count. Settings available for bindings:
 
 ```xml
 {PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountAvailable}
+{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountText}
+{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountCompactText}
+{PluginSettings Plugin=SteamPlayerCount, Path=SteamName}
 ```
+
+`PlayerCountText` is `495,050`, `PlayerCountCompactText` is `495K`. A theme can
+use these to draw the number itself instead of showing the button.
 
 ## Data
 

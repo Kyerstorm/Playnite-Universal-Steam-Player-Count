@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Globalization;
 using Playnite.SDK;
 using Playnite.SDK.Data;
+using SteamPlayerCount.Core;
 
 namespace UniversalSteamPlayerCount
 {
@@ -12,6 +14,11 @@ namespace UniversalSteamPlayerCount
         private bool showTopPanelItem = false;
         private bool enableThemeControl = true;
         private bool playerCountAvailable;
+        private int playerCount;
+        private string playerCountText = string.Empty;
+        private string playerCountCompactText = string.Empty;
+        private string steamName = string.Empty;
+        private int steamAppId;
 
         public bool EnableNonSteamMatching
         {
@@ -43,7 +50,7 @@ namespace UniversalSteamPlayerCount
             }
         }
 
-        // Runtime state for theme bindings; never saved.
+        // Runtime state for theme bindings, set by the theme element; never saved.
         [DontSerialize]
         public bool PlayerCountAvailable
         {
@@ -53,6 +60,83 @@ namespace UniversalSteamPlayerCount
                 playerCountAvailable = value;
                 OnPropertyChanged(nameof(PlayerCountAvailable));
             }
+        }
+
+        [DontSerialize]
+        public int PlayerCount
+        {
+            get { return playerCount; }
+            set
+            {
+                playerCount = value;
+                OnPropertyChanged(nameof(PlayerCount));
+            }
+        }
+
+        [DontSerialize]
+        public string PlayerCountText
+        {
+            get { return playerCountText; }
+            set
+            {
+                playerCountText = value;
+                OnPropertyChanged(nameof(PlayerCountText));
+            }
+        }
+
+        [DontSerialize]
+        public string PlayerCountCompactText
+        {
+            get { return playerCountCompactText; }
+            set
+            {
+                playerCountCompactText = value;
+                OnPropertyChanged(nameof(PlayerCountCompactText));
+            }
+        }
+
+        [DontSerialize]
+        public string SteamName
+        {
+            get { return steamName; }
+            set
+            {
+                steamName = value;
+                OnPropertyChanged(nameof(SteamName));
+            }
+        }
+
+        [DontSerialize]
+        public int SteamAppId
+        {
+            get { return steamAppId; }
+            set
+            {
+                steamAppId = value;
+                OnPropertyChanged(nameof(SteamAppId));
+            }
+        }
+
+        // The flag goes last, so a theme that reacts to it finds the other values already set.
+        public void ShowCount(PlayerCountResult result)
+        {
+            var culture = CultureInfo.CurrentCulture;
+            PlayerCount = result.HasCount ? result.PlayerCount : 0;
+            PlayerCountText = result.HasCount ? CountFormatter.Full(result.PlayerCount, culture) : string.Empty;
+            PlayerCountCompactText = result.HasCount ? CountFormatter.Compact(result.PlayerCount, culture) : string.Empty;
+            SteamName = result.HasCount ? result.SteamName ?? string.Empty : string.Empty;
+            SteamAppId = result.HasCount ? result.AppId : 0;
+            PlayerCountAvailable = result.HasCount;
+        }
+
+        public void CopyRuntimeStateFrom(PluginSettings other)
+        {
+            PlayerCount = other.PlayerCount;
+            PlayerCountText = other.PlayerCountText;
+            PlayerCountCompactText = other.PlayerCountCompactText;
+            SteamName = other.SteamName;
+            SteamAppId = other.SteamAppId;
+            PlayerCountAvailable = other.PlayerCountAvailable;
         }
     }
 
@@ -86,6 +170,8 @@ namespace UniversalSteamPlayerCount
 
         public void CancelEdit()
         {
+            // The clone has no runtime state; without this, cancelling would hide the count until the next selection.
+            editingClone.CopyRuntimeStateFrom(Settings);
             Settings = editingClone;
         }
 
