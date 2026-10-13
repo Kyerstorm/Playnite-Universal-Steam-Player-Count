@@ -41,7 +41,10 @@ takes no space for games that are not on Steam.
 - It is collapsed while a count is loading and whenever there is none: the game
   has no Steam match, Steam has no data for it, the network failed, or the user
   turned the theme element off.
-- It updates about 0.7 seconds after the selected game changes.
+- It updates about 0.7 seconds after the selected game changes, and then about
+  every two minutes while the same game stays selected. The number is replaced
+  in place; the element does not collapse in between. Nothing is refreshed
+  while Playnite is minimized.
 
 ## Hiding a caption or container with it
 

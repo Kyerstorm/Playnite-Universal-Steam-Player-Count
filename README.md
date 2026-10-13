@@ -21,7 +21,9 @@ It is a successor to the player-count part of darklinkpower's
   extension. It works on any theme. When Steam cannot be reached it shows a
   dash, with the reason in its tooltip.
 
-Hover over the count to see which Steam game it belongs to.
+Hover over the count to see which Steam game it belongs to. The count is
+refreshed about every two minutes while the same game stays selected and
+Playnite is not minimized.
 
 ## How a non-Steam game is matched
 

@@ -39,7 +39,8 @@ namespace UniversalSteamPlayerCount
                 Dispatcher,
                 service,
                 Show,
-                e => logger.Error(e, "Could not get the Steam player count"));
+                e => logger.Error(e, "Could not get the Steam player count"),
+                () => settings.Settings.EnableThemeControl && InActiveView() && CountRequester.AppWindowOnScreen(api));
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -82,7 +83,7 @@ namespace UniversalSteamPlayerCount
             try
             {
                 // GameContextChanged also fires for controls in views that are not on screen.
-                if (api.ApplicationInfo.Mode == ApplicationMode.Desktop && viewAtCreation != api.MainView.ActiveDesktopView)
+                if (!InActiveView())
                 {
                     requester.Stop();
                     return;
@@ -106,6 +107,12 @@ namespace UniversalSteamPlayerCount
             }
 
             GameContextChanged(GameContext, GameContext);
+        }
+
+        // In Desktop mode each view has its own copy of the element; only the active view's copy works.
+        private bool InActiveView()
+        {
+            return api.ApplicationInfo.Mode != ApplicationMode.Desktop || viewAtCreation == api.MainView.ActiveDesktopView;
         }
 
         private void Show(PlayerCountResult result)

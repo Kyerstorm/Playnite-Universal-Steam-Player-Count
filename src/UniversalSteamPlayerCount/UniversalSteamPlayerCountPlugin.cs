@@ -69,7 +69,9 @@ namespace UniversalSteamPlayerCount
                     PlayniteApi.MainView.UIDispatcher,
                     () => Services.Counts,
                     Publish,
-                    e => logger.Error(e, "Could not get the Steam player count"));
+                    e => logger.Error(e, "Could not get the Steam player count"),
+                    // Only the top panel item shows this requester's count.
+                    () => SettingsViewModel.Settings.ShowTopPanelItem && CountRequester.AppWindowOnScreen(PlayniteApi));
 
                 // Read matches.json off the UI thread before the first selection needs it.
                 Task.Run(() =>
