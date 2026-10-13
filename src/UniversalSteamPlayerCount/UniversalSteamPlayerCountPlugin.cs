@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Playnite.SDK;
 using Playnite.SDK.Events;
+using Playnite.SDK.Models;
 using Playnite.SDK.Plugins;
 using SteamPlayerCount.Core;
 
@@ -73,6 +75,8 @@ namespace UniversalSteamPlayerCount
                     // Only the top panel item shows this requester's count.
                     () => SettingsViewModel.Settings.ShowTopPanelItem && CountRequester.AppWindowOnScreen(PlayniteApi));
 
+                PlayniteApi.Database.Games.ItemCollectionChanged += OnGamesChanged;
+
                 // Read matches.json off the UI thread before the first selection needs it.
                 Task.Run(() =>
                 {
@@ -96,6 +100,7 @@ namespace UniversalSteamPlayerCount
         {
             try
             {
+                PlayniteApi.Database.Games.ItemCollectionChanged -= OnGamesChanged;
                 if (watcher != null)
                 {
                     watcher.Stop();
@@ -109,6 +114,47 @@ namespace UniversalSteamPlayerCount
             catch (Exception e)
             {
                 logger.Error(e, "OnApplicationStopped failed");
+            }
+        }
+
+        // Fires for games added by a library update or by hand, and for removed games.
+        private void OnGamesChanged(object sender, ItemCollectionChangedEventArgs<Game> args)
+        {
+            try
+            {
+                var removed = args.RemovedItems == null
+                    ? new List<Guid>()
+                    : args.RemovedItems.Where(g => g != null).Select(g => g.Id).ToList();
+                var added = args.AddedItems == null || !SettingsViewModel.Settings.AutoMatchNewGames
+                    ? new List<GameInfo>()
+                    : args.AddedItems.Where(g => g != null).Select(GameInfoFactory.From).ToList();
+                if (removed.Count == 0 && added.Count == 0)
+                {
+                    return;
+                }
+
+                // Services may still have to read matches.json; keep that off the caller's thread.
+                Task.Run(() =>
+                {
+                    try
+                    {
+                        // A removed game's match can never be used again.
+                        foreach (var id in removed)
+                        {
+                            Services.Store.Remove(id);
+                        }
+
+                        Services.AutoMatcher.Enqueue(added);
+                    }
+                    catch (Exception e)
+                    {
+                        logger.Error(e, "Could not handle a library change");
+                    }
+                });
+            }
+            catch (Exception e)
+            {
+                logger.Error(e, "OnGamesChanged failed");
             }
         }
 

@@ -13,6 +13,8 @@ namespace UniversalSteamPlayerCount
         // The theme element is the default surface; the top panel item is an opt-in for themes without support.
         private bool showTopPanelItem = false;
         private bool enableThemeControl = true;
+        // Off by default: it makes requests to Steam that the user did not ask for by selecting a game.
+        private bool autoMatchNewGames = false;
         private bool playerCountAvailable;
         private int playerCount;
         private string playerCountText = string.Empty;
@@ -50,6 +52,16 @@ namespace UniversalSteamPlayerCount
             {
                 enableThemeControl = value;
                 OnPropertyChanged(nameof(EnableThemeControl));
+            }
+        }
+
+        public bool AutoMatchNewGames
+        {
+            get { return autoMatchNewGames; }
+            set
+            {
+                autoMatchNewGames = value;
+                OnPropertyChanged(nameof(AutoMatchNewGames));
             }
         }
 

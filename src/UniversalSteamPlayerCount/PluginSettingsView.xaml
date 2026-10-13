@@ -10,5 +10,8 @@
         <CheckBox Margin="0,10,0,0"
                   IsChecked="{Binding Settings.ShowTopPanelItem}"
                   Content="{DynamicResource LOCSteamPlayerCountSettingShowTopPanelItem}" />
+        <CheckBox Margin="0,10,0,0"
+                  IsChecked="{Binding Settings.AutoMatchNewGames}"
+                  Content="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGames}" />
     </StackPanel>
 </UserControl>

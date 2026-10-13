@@ -20,6 +20,7 @@ namespace UniversalSteamPlayerCount
             Search = new SteamStoreSearchClient(http, new MinIntervalGate(SearchGap, Clock));
             Resolver = new AppIdResolver(Store, Search, Clock, nonSteamMatchingEnabled);
             Counts = new PlayerCountService(Resolver, new SteamPlayerCountsClient(http), Clock);
+            AutoMatcher = new BackgroundMatcher(Resolver, logError);
         }
 
         public IClock Clock { get; }
@@ -27,9 +28,11 @@ namespace UniversalSteamPlayerCount
         public ISteamSearch Search { get; }
         public AppIdResolver Resolver { get; }
         public PlayerCountService Counts { get; }
+        public BackgroundMatcher AutoMatcher { get; }
 
         public void Dispose()
         {
+            AutoMatcher.Stop();
             matchFile.Dispose();
             http.Dispose();
         }

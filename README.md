@@ -48,6 +48,15 @@ Right-click a game and open **Steam Player Count** to:
 **Main menu > Extensions > Steam Player Count > Match unmatched games** matches
 the whole library in one pass.
 
+A game is normally matched the first time you select it. Turn on "Match newly
+added games to Steam in the background" in the extension settings to have new
+games matched as they are added, so their count is there on the first click.
+It is off by default. It searches one game at a time and stops for the session
+if Steam asks for fewer requests or cannot be reached; the remaining games are
+matched when you select them.
+
+When a game is removed from the library, its saved match is removed too.
+
 ## For theme authors
 
 Full guide, with a worked example: [docs/theme-integration.md](docs/theme-integration.md).
