@@ -192,45 +192,56 @@ namespace SteamPlayerCount.Core
             return false;
         }
 
-        private bool TryResolveLocal(GameInfo game, out ResolveResult result)
+        // How the game is matched right now, from what is saved and what the game itself says.
+        // Never asks Steam.
+        public MatchState Describe(GameInfo game)
         {
+            if (game == null)
+            {
+                throw new ArgumentNullException(nameof(game));
+            }
+
             MatchEntry entry;
             var hasEntry = store.TryGet(game.Id, out entry);
 
             // 1. Manual choice.
-            if (hasEntry && TryResolveManual(entry, out result))
+            if (hasEntry && entry.Source == MatchSource.Manual && entry.AppId.HasValue)
             {
-                return true;
+                return new MatchState(MatchKind.Manual, entry.AppId.Value, entry.SteamName);
+            }
+
+            if (hasEntry && entry.Source == MatchSource.ManualExcluded)
+            {
+                return new MatchState(MatchKind.Excluded);
             }
 
             // 2. Steam library game.
             int appId;
             if (game.LibraryPluginId == SteamLibraryPluginId && TryParseAppId(game.LibraryGameId, out appId))
             {
-                result = ResolveResult.Resolved(appId, game.Name);
-                return true;
+                return new MatchState(MatchKind.SteamLibrary, appId, game.Name);
             }
 
             if (!nonSteamMatchingEnabled())
             {
-                result = ResolveResult.NoMatch;
-                return true;
+                return new MatchState(MatchKind.Disabled);
             }
 
             // 3. Steam link in the game's links.
             if (TryGetLinkAppId(game.LinkUrls, out appId))
             {
-                result = ResolveResult.Resolved(appId, game.Name);
-                return true;
+                return new MatchState(MatchKind.SteamLink, appId, game.Name);
             }
 
             // 4. Saved search result.
-            if (hasEntry &&
-                (entry.Source == MatchSource.NameSearch || entry.Source == MatchSource.LooseNameSearch) &&
-                entry.AppId.HasValue)
+            if (hasEntry && entry.Source == MatchSource.NameSearch && entry.AppId.HasValue)
             {
-                result = ResolveResult.Resolved(entry.AppId.Value, entry.SteamName);
-                return true;
+                return new MatchState(MatchKind.NameSearch, entry.AppId.Value, entry.SteamName);
+            }
+
+            if (hasEntry && entry.Source == MatchSource.LooseNameSearch && entry.AppId.HasValue)
+            {
+                return new MatchState(MatchKind.LooseNameSearch, entry.AppId.Value, entry.SteamName);
             }
 
             // A miss from an older, stricter matcher is worth one more search.
@@ -239,20 +250,30 @@ namespace SteamPlayerCount.Core
                 entry.MatcherVersion >= MatcherVersion &&
                 clock.UtcNow - entry.CheckedUtc < NotFoundRetryAfter)
             {
-                result = ResolveResult.NoMatch;
-                return true;
+                return new MatchState(MatchKind.NotFound);
             }
 
             // A name with nothing comparable can never match, so do not search for it.
             if (GameNameNormalizer.Normalize(game.Name).Length == 0)
             {
-                result = ResolveResult.NoMatch;
-                return true;
+                return new MatchState(MatchKind.NotFound);
             }
 
             // 5. Needs a search.
-            result = null;
-            return false;
+            return new MatchState(MatchKind.NotSearched);
+        }
+
+        private bool TryResolveLocal(GameInfo game, out ResolveResult result)
+        {
+            var state = Describe(game);
+            if (state.Kind == MatchKind.NotSearched)
+            {
+                result = null;
+                return false;
+            }
+
+            result = state.AppId > 0 ? ResolveResult.Resolved(state.AppId, state.SteamName) : ResolveResult.NoMatch;
+            return true;
         }
 
         private static bool TryGetLinkAppId(IReadOnlyList<string> urls, out int appId)

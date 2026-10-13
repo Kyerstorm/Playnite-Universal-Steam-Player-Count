@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using Playnite.SDK;
 using Playnite.SDK.Models;
 using Playnite.SDK.Plugins;
@@ -58,6 +59,12 @@ namespace UniversalSteamPlayerCount
                     Description = Loc("LOCSteamPlayerCountMenuBulk"),
                     Action = a => Guarded(BulkMatch),
                 },
+                new MainMenuItem
+                {
+                    MenuSection = "@" + section,
+                    Description = Loc("LOCSteamPlayerCountMenuReview"),
+                    Action = a => Guarded(OpenReview),
+                },
             };
         }
 
@@ -82,15 +89,46 @@ namespace UniversalSteamPlayerCount
             }
         }
 
-        private void MatchManually(List<Game> games)
+        // Lists how every game is matched and lets the user correct it.
+        private void OpenReview()
         {
-            if (games == null || games.Count == 0 || games[0] == null)
+            var window = api.Dialogs.CreateWindow(new WindowCreationOptions { ShowMinimizeButton = false });
+            window.Title = Loc("LOCSteamPlayerCountReviewTitle");
+            window.Width = 920;
+            window.Height = 600;
+            window.Content = new MatchReviewView { DataContext = new MatchReviewViewModel(api, services, this, logger) };
+            window.Owner = api.Dialogs.GetCurrentAppWindow();
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            window.ShowDialog();
+        }
+
+        // Asks for each game in turn. Cancelling one leaves the rest as they are.
+        public void MatchManually(List<Game> games)
+        {
+            if (games == null)
             {
                 return;
             }
 
-            // One game at a time: each needs its own choice.
-            var game = games[0];
+            var changed = false;
+            foreach (var game in games.Where(g => g != null))
+            {
+                if (!ChooseMatch(game))
+                {
+                    break;
+                }
+
+                changed = true;
+            }
+
+            if (changed)
+            {
+                afterChange();
+            }
+        }
+
+        private bool ChooseMatch(Game game)
+        {
             var chosen = api.Dialogs.ChooseItemWithSearch(
                 new List<GenericItemOption>(),
                 SearchOptions,
@@ -101,7 +139,7 @@ namespace UniversalSteamPlayerCount
             if (chosen == null ||
                 !int.TryParse(chosen.Description, NumberStyles.None, CultureInfo.InvariantCulture, out appId))
             {
-                return;
+                return false;
             }
 
             var s = services();
@@ -112,7 +150,7 @@ namespace UniversalSteamPlayerCount
                 Source = MatchSource.Manual,
                 CheckedUtc = s.Clock.UtcNow,
             });
-            afterChange();
+            return true;
         }
 
         // Called by the dialog, possibly on the UI thread. Task.Run plus ConfigureAwait(false)
@@ -145,7 +183,7 @@ namespace UniversalSteamPlayerCount
             return options;
         }
 
-        private void Exclude(List<Game> games)
+        public void Exclude(List<Game> games)
         {
             if (games == null)
             {
@@ -167,7 +205,7 @@ namespace UniversalSteamPlayerCount
             afterChange();
         }
 
-        private void Reset(List<Game> games)
+        public void Reset(List<Game> games)
         {
             if (games == null)
             {

@@ -30,6 +30,73 @@ namespace SteamPlayerCount.Tests
             };
         }
 
+        [Theory]
+        [InlineData(MatchSource.Manual, MatchKind.Manual, 999)]
+        [InlineData(MatchSource.ManualExcluded, MatchKind.Excluded, 0)]
+        [InlineData(MatchSource.NameSearch, MatchKind.NameSearch, 999)]
+        [InlineData(MatchSource.LooseNameSearch, MatchKind.LooseNameSearch, 999)]
+        [InlineData(MatchSource.NotFound, MatchKind.NotFound, 0)]
+        public void Describe_reports_a_saved_entry(MatchSource source, MatchKind expected, int expectedAppId)
+        {
+            var game = Games.Gog("Prey");
+            store.Set(game.Id, Entry(source, expectedAppId == 0 ? (int?)null : expectedAppId));
+
+            var state = Resolver().Describe(game);
+
+            Assert.Equal(expected, state.Kind);
+            Assert.Equal(expectedAppId, state.AppId);
+            Assert.Equal(0, search.Calls);
+        }
+
+        [Fact]
+        public void Describe_reports_library_link_and_unsearched_games()
+        {
+            var resolver = Resolver();
+
+            Assert.Equal(MatchKind.SteamLibrary, resolver.Describe(Games.Steam("570")).Kind);
+            Assert.Equal(570, resolver.Describe(Games.Steam("570")).AppId);
+            Assert.Equal(MatchKind.SteamLink, resolver.Describe(Games.Gog("Prey", "https://store.steampowered.com/app/480490/")).Kind);
+            Assert.Equal(MatchKind.NotSearched, resolver.Describe(Games.Gog("Prey")).Kind);
+            Assert.Equal(MatchKind.NotFound, resolver.Describe(Games.Gog("???")).Kind);
+            Assert.Equal(0, search.Calls);
+            Assert.Empty(store.Snapshot());
+        }
+
+        [Fact]
+        public void Describe_reports_Disabled_for_other_libraries_when_matching_is_off()
+        {
+            nonSteamEnabled = false;
+            var resolver = Resolver();
+
+            Assert.Equal(MatchKind.Disabled, resolver.Describe(Games.Gog("Prey")).Kind);
+            Assert.Equal(MatchKind.SteamLibrary, resolver.Describe(Games.Steam("570")).Kind);
+        }
+
+        [Fact]
+        public void Describe_treats_an_old_miss_as_not_searched()
+        {
+            var game = Games.Gog("Prey");
+            store.Set(game.Id, Entry(MatchSource.NotFound, null));
+            clock.Advance(TimeSpan.FromDays(30));
+
+            Assert.Equal(MatchKind.NotSearched, Resolver().Describe(game).Kind);
+        }
+
+        [Theory]
+        [InlineData(MatchKind.LooseNameSearch, true)]
+        [InlineData(MatchKind.NotFound, true)]
+        [InlineData(MatchKind.NotSearched, true)]
+        [InlineData(MatchKind.NameSearch, false)]
+        [InlineData(MatchKind.Manual, false)]
+        [InlineData(MatchKind.Excluded, false)]
+        [InlineData(MatchKind.SteamLink, false)]
+        [InlineData(MatchKind.SteamLibrary, false)]
+        [InlineData(MatchKind.Disabled, false)]
+        public void Only_misses_and_similar_name_matches_need_attention(MatchKind kind, bool expected)
+        {
+            Assert.Equal(expected, new MatchState(kind).NeedsAttention);
+        }
+
         [Fact]
         public async Task Step4_saved_loose_match_is_reused()
         {

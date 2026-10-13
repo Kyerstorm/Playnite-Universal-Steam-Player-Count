@@ -41,12 +41,20 @@ In order, the first that applies:
 
 Right-click a game and open **Steam Player Count** to:
 
-- **Match to Steam game…** pick the Steam game yourself.
+- **Match to Steam game…** pick the Steam game yourself. With several games
+  selected you are asked for each in turn; cancelling stops there.
 - **Mark as not on Steam** stop matching this game.
 - **Reset Steam match** forget the match and search again.
 
 **Main menu > Extensions > Steam Player Count > Match unmatched games** matches
 the whole library in one pass.
+
+**Main menu > Extensions > Steam Player Count > Review Steam matches…** lists
+every game from another library with how it was matched (chosen by you, Steam
+link, same name, similar name, not found, not searched yet) and the Steam game
+it points to. It starts with the games worth a look: those not found, not
+searched yet, or matched by a similar name only. Select one or more rows and
+use the buttons to match, mark as not on Steam, or reset.
 
 A game is normally matched the first time you select it. Turn on "Match newly
 added games to Steam in the background" in the extension settings to have new
