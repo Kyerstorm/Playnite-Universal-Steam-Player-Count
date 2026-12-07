@@ -1,6 +1,7 @@
 <UserControl x:Class="UniversalSteamPlayerCount.PluginSettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:SteamPlayerCount.Core;assembly=SteamPlayerCount.Core">
     <StackPanel Margin="20">
         <CheckBox IsChecked="{Binding Settings.EnableNonSteamMatching}"
                   Content="{DynamicResource LOCSteamPlayerCountSettingEnableNonSteamMatching}" />
@@ -13,5 +14,19 @@
         <CheckBox Margin="0,10,0,0"
                   IsChecked="{Binding Settings.AutoMatchNewGames}"
                   Content="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGames}" />
+        <!-- The label names the combo box for screen readers. -->
+        <DockPanel Margin="0,15,0,0" LastChildFill="False">
+            <Label DockPanel.Dock="Left" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"
+                   Target="{Binding ElementName=ClickPageBox}"
+                   Content="{DynamicResource LOCSteamPlayerCountSettingClickPage}" />
+            <ComboBox x:Name="ClickPageBox" DockPanel.Dock="Left" MinWidth="200"
+                      SelectedValuePath="Tag"
+                      SelectedValue="{Binding Settings.ClickPage}">
+                <ComboBoxItem Tag="{x:Static core:SteamPage.SteamDbCharts}"
+                              Content="{DynamicResource LOCSteamPlayerCountClickPageSteamDb}" />
+                <ComboBoxItem Tag="{x:Static core:SteamPage.SteamStore}"
+                              Content="{DynamicResource LOCSteamPlayerCountClickPageSteamStore}" />
+            </ComboBox>
+        </DockPanel>
     </StackPanel>
 </UserControl>

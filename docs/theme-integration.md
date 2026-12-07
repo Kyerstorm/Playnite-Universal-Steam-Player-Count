@@ -33,8 +33,9 @@ takes no space for games that are not on Steam.
 
 - A `Button`. Its content is the current player count, formatted with the
   user's thousands separator (for example `495,050`).
-- In Desktop mode, clicking it opens `https://steamdb.info/app/<appid>/graphs/`
-  in the browser. In Fullscreen mode it only shows the number; see
+- In Desktop mode, clicking it opens the page the user chose in the extension
+  settings: `https://steamdb.info/app/<appid>/graphs/` (the default) or
+  `https://store.steampowered.com/app/<appid>/`. In Fullscreen mode it only shows the number; see
   [Fullscreen themes](#fullscreen-themes).
 - Its tooltip names the Steam game the count belongs to, for example
   `495,050 playing on Steam: Dota 2`.

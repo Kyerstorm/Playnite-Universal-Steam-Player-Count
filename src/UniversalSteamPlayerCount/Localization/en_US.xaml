@@ -11,6 +11,9 @@
     <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Also show the player count in the top panel (use this if your theme does not support the extension)</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Show the player count inside the theme (the theme must support the extension)</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Match newly added games to Steam in the background (otherwise a game is matched when you first select it)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingClickPage">When the player count is clicked, open</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountClickPageSteamDb">SteamDB player charts</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountClickPageSteamStore">Steam store page</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuMatch">Match to Steam game…</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuExclude">Mark as not on Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuReset">Reset Steam match</sys:String>

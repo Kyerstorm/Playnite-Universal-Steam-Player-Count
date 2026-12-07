@@ -184,7 +184,7 @@ namespace UniversalSteamPlayerCount
                 {
                     Icon = topPanelText,
                     Visible = false,
-                    Activated = () => SteamLinks.OpenGraphs(lastResult.AppId, logger),
+                    Activated = () => SteamLinks.Open(lastResult.AppId, SettingsViewModel.Settings.ClickPage, logger),
                 };
                 Publish(lastResult);
             }

@@ -12,6 +12,9 @@
     <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Spielerzahl zusätzlich in der oberen Leiste anzeigen (falls das Theme die Erweiterung nicht unterstützt)</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Spielerzahl im Theme anzeigen (das Theme muss die Erweiterung unterstützen)</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Neu hinzugefügte Spiele im Hintergrund Steam zuordnen (sonst wird ein Spiel beim ersten Auswählen zugeordnet)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingClickPage">Beim Klick auf die Spielerzahl öffnen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountClickPageSteamDb">SteamDB-Spielerdiagramme</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountClickPageSteamStore">Steam-Shopseite</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuMatch">Steam-Spiel zuordnen…</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuExclude">Als nicht auf Steam markieren</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuReset">Steam-Zuordnung zurücksetzen</sys:String>

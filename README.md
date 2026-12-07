@@ -13,7 +13,8 @@ It is a successor to the player-count part of darklinkpower's
 ## Where the count appears
 
 - **Inside the theme (default):** a theme that supports the extension places
-  the count in its game views. Click it to open the game's SteamDB charts.
+  the count in its game views. Click it to open the game's SteamDB charts, or its Steam store page if
+  you choose that in the extension settings.
   A theme without support shows nothing; see
   [docs/theme-integration.md](docs/theme-integration.md) to add it.
 - **Top panel (off by default):** turn on "Also show the player count in the

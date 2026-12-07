@@ -37,7 +37,7 @@ namespace UniversalSteamPlayerCount
             IsInteractive = api.ApplicationInfo.Mode == ApplicationMode.Desktop;
             Focusable = IsInteractive;
 
-            OpenSteamDbCommand = new RelayCommand(() => SteamLinks.OpenGraphs(appId, logger));
+            OpenSteamDbCommand = new RelayCommand(() => SteamLinks.Open(appId, settings.Settings.ClickPage, logger));
             DataContext = this;
 
             requester = new CountRequester(

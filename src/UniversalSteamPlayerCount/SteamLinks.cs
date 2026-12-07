@@ -1,20 +1,21 @@
 using System;
 using System.Diagnostics;
-using System.Globalization;
 using Playnite.SDK;
+using SteamPlayerCount.Core;
 
 namespace UniversalSteamPlayerCount
 {
     public static class SteamLinks
     {
-        public static void OpenGraphs(int appId, ILogger logger)
+        // Opens the page the user chose in the settings, in the default browser.
+        public static void Open(int appId, SteamPage page, ILogger logger)
         {
-            if (appId <= 0)
+            var url = SteamPages.Url(appId, page);
+            if (url == null)
             {
                 return;
             }
 
-            var url = string.Format(CultureInfo.InvariantCulture, "https://steamdb.info/app/{0}/graphs/", appId);
             try
             {
                 Process.Start(url);

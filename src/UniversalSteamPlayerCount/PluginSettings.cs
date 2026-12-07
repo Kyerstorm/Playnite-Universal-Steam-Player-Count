@@ -15,6 +15,8 @@ namespace UniversalSteamPlayerCount
         private bool enableThemeControl = true;
         // Off by default: it makes requests to Steam that the user did not ask for by selecting a game.
         private bool autoMatchNewGames = false;
+        // SteamDB charts by default: what clicking the count opened before this setting existed.
+        private SteamPage clickPage = SteamPage.SteamDbCharts;
         private bool playerCountAvailable;
         private int playerCount;
         private string playerCountText = string.Empty;
@@ -62,6 +64,17 @@ namespace UniversalSteamPlayerCount
             {
                 autoMatchNewGames = value;
                 OnPropertyChanged(nameof(AutoMatchNewGames));
+            }
+        }
+
+        // The page clicking the count opens, in the theme and in the top panel.
+        public SteamPage ClickPage
+        {
+            get { return clickPage; }
+            set
+            {
+                clickPage = value;
+                OnPropertyChanged(nameof(ClickPage));
             }
         }
 

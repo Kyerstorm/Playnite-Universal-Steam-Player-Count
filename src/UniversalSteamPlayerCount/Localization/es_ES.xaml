@@ -12,6 +12,9 @@
     <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Mostrar también el número de jugadores en el panel superior (úsalo si tu tema no es compatible con la extensión)</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Mostrar el número de jugadores dentro del tema (el tema debe ser compatible con la extensión)</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Asociar con Steam en segundo plano los juegos recién añadidos (si no, un juego se asocia la primera vez que lo seleccionas)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingClickPage">Al hacer clic en el número de jugadores, abrir</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountClickPageSteamDb">Gráficos de jugadores de SteamDB</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountClickPageSteamStore">Página de la tienda de Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuMatch">Asociar a un juego de Steam…</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuExclude">Marcar como no disponible en Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuReset">Restablecer la asociación con Steam</sys:String>
