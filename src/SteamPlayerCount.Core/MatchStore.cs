@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SteamPlayerCount.Core
 {
@@ -54,6 +55,33 @@ namespace SteamPlayerCount.Core
             }
 
             if (removed)
+            {
+                Changed?.Invoke(this, EventArgs.Empty);
+            }
+
+            return removed;
+        }
+
+        // Removes every entry the predicate picks and raises Changed once, so matches.json is
+        // saved once for the whole batch. Returns how many were removed.
+        public int RemoveWhere(Func<MatchEntry, bool> predicate)
+        {
+            if (predicate == null)
+            {
+                throw new ArgumentNullException(nameof(predicate));
+            }
+
+            var removed = 0;
+            lock (sync)
+            {
+                foreach (var id in entries.Where(pair => predicate(pair.Value)).Select(pair => pair.Key).ToList())
+                {
+                    entries.Remove(id);
+                    removed++;
+                }
+            }
+
+            if (removed > 0)
             {
                 Changed?.Invoke(this, EventArgs.Empty);
             }

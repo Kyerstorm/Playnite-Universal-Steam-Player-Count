@@ -9,6 +9,9 @@
 - The settings page is grouped into "Where the count shows" and "Matching",
   with a line of help under each option. Turning off the count inside the theme
   turns on the top panel item, so the count stays visible.
+- Two buttons in the settings: "Search not-found games again", and "Open the
+  matches folder" to find matches.json, for example to copy it to another
+  computer.
 - New setting: choose what clicking the count opens, the SteamDB player charts
   (as before) or the game's Steam store page.
 - In Fullscreen mode the count is display only: it is no longer a stop for the

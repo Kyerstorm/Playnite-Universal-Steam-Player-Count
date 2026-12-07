@@ -51,4 +51,9 @@
     <sys:String x:Key="LOCSteamPlayerCountSettingClickPageHelp">Nur im Desktop-Modus. Im Vollbildmodus kann die Zahl nicht angeklickt werden.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp">Spiele von GOG, Epic und anderen Bibliotheken werden über ihren Steam-Link oder ihren Namen einem Steam-Spiel zugeordnet, im Steam-Shop deiner Windows-Region.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGamesHelp">Sonst wird ein Spiel beim ersten Auswählen zugeordnet. Stoppt für die Sitzung, wenn Steam um weniger Anfragen bittet.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionMaintenance">Wartung</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingSearchNotFoundAgain">Nicht gefundene Spiele erneut suchen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingSearchNotFoundAgainHelp">Sucht alle als "nicht gefunden" markierten Spiele erneut auf Steam, mit Fortschrittsanzeige. Von dir zugeordnete oder als nicht auf Steam markierte Spiele bleiben erhalten.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingOpenMatchesFolder">Ordner mit den Zuordnungen öffnen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingOpenMatchesFolderHelp">Öffnet den Ordner mit matches.json, den gespeicherten Steam-Zuordnungen. Kopiere die Datei, um deine Zuordnungen auf einen anderen Computer mitzunehmen.</sys:String>
 </ResourceDictionary>

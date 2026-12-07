@@ -262,6 +262,34 @@ namespace UniversalSteamPlayerCount
             return new PluginSettingsView();
         }
 
+        // From the settings page.
+        public void SearchNotFoundAgain()
+        {
+            try
+            {
+                Actions.SearchNotFoundAgain();
+            }
+            catch (Exception e)
+            {
+                logger.Error(e, "Could not search not-found games again");
+            }
+        }
+
+        // From the settings page: the folder with matches.json, in Explorer.
+        public void OpenMatchesFolder()
+        {
+            var folder = GetPluginUserDataPath();
+            try
+            {
+                System.IO.Directory.CreateDirectory(folder);
+                System.Diagnostics.Process.Start(folder);
+            }
+            catch (Exception e)
+            {
+                logger.Error(e, "Could not open " + folder);
+            }
+        }
+
         // Called after a match was set, cleared or excluded by the user.
         public void OnMatchesChanged()
         {

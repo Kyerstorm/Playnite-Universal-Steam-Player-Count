@@ -221,7 +221,14 @@ namespace UniversalSteamPlayerCount
             this.plugin = plugin;
             // LoadPluginSettings returns null on first run.
             Settings = plugin.LoadPluginSettings<PluginSettings>() ?? new PluginSettings();
+            SearchNotFoundAgainCommand = new RelayCommand(plugin.SearchNotFoundAgain);
+            OpenMatchesFolderCommand = new RelayCommand(plugin.OpenMatchesFolder);
         }
+
+        // Maintenance buttons on the settings page. They act at once, not on Save.
+        public RelayCommand SearchNotFoundAgainCommand { get; }
+
+        public RelayCommand OpenMatchesFolderCommand { get; }
 
         public PluginSettings Settings
         {

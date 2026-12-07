@@ -221,6 +221,14 @@ namespace UniversalSteamPlayerCount
             afterChange();
         }
 
+        // Forgets every saved "not found" and runs the bulk pass, which searches those games again
+        // (and any game not searched yet). Manual choices and exclusions are kept.
+        public void SearchNotFoundAgain()
+        {
+            services().Store.RemoveWhere(e => e.Source == MatchSource.NotFound);
+            BulkMatch();
+        }
+
         private void BulkMatch()
         {
             var total = 0;

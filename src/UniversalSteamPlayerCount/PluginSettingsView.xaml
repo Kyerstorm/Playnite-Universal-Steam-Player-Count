@@ -53,5 +53,24 @@
                   AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGamesHelp}" />
         <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="24,2,0,10"
                    Text="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGamesHelp}" />
+
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" FontWeight="SemiBold" Margin="0,14,0,8"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingsSectionMaintenance}" />
+
+        <!-- These act immediately; they do not wait for Save. -->
+        <StackPanel Orientation="Horizontal">
+            <Button Padding="12,4" Margin="0,0,10,0"
+                    Command="{Binding SearchNotFoundAgainCommand}"
+                    Content="{DynamicResource LOCSteamPlayerCountSettingSearchNotFoundAgain}"
+                    AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingSearchNotFoundAgainHelp}" />
+            <Button Padding="12,4"
+                    Command="{Binding OpenMatchesFolderCommand}"
+                    Content="{DynamicResource LOCSteamPlayerCountSettingOpenMatchesFolder}"
+                    AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingOpenMatchesFolderHelp}" />
+        </StackPanel>
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingSearchNotFoundAgainHelp}" />
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="0,4,0,10"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingOpenMatchesFolderHelp}" />
     </StackPanel>
 </UserControl>

@@ -51,4 +51,9 @@
     <sys:String x:Key="LOCSteamPlayerCountSettingClickPageHelp">Solo en el modo escritorio. En el modo pantalla completa no se puede hacer clic en el número.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp">Los juegos de GOG, Epic y otras bibliotecas se asocian a un juego de Steam por su enlace de Steam o por su nombre, en la tienda de Steam de tu región de Windows.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGamesHelp">Si no, un juego se asocia la primera vez que lo seleccionas. Se detiene durante la sesión si Steam pide menos solicitudes.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionMaintenance">Mantenimiento</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingSearchNotFoundAgain">Volver a buscar los juegos no encontrados</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingSearchNotFoundAgainHelp">Vuelve a buscar en Steam todos los juegos marcados como "no encontrado", con una barra de progreso. Se mantienen los juegos que asociaste o marcaste como no disponibles en Steam.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingOpenMatchesFolder">Abrir la carpeta de asociaciones</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingOpenMatchesFolderHelp">Abre la carpeta con matches.json, las asociaciones de Steam guardadas. Cópialo para conservar tus asociaciones al cambiar de ordenador.</sys:String>
 </ResourceDictionary>

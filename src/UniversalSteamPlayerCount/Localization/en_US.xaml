@@ -50,4 +50,9 @@
     <sys:String x:Key="LOCSteamPlayerCountSettingClickPageHelp">Desktop mode only. In Fullscreen mode the count cannot be clicked.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp">Games from GOG, Epic and other libraries are matched to a Steam game by their Steam link or by name, in the Steam store of your Windows region.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGamesHelp">Otherwise a game is matched the first time you select it. Stops for the session if Steam asks for fewer requests.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionMaintenance">Maintenance</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingSearchNotFoundAgain">Search not-found games again</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingSearchNotFoundAgainHelp">Searches Steam again for every game marked "not found", with a progress bar. Games you matched or marked as not on Steam are kept.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingOpenMatchesFolder">Open the matches folder</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingOpenMatchesFolderHelp">Opens the folder with matches.json, the saved Steam matches. Copy it to keep your matches when moving to another computer.</sys:String>
 </ResourceDictionary>

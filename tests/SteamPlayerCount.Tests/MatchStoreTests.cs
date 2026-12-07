@@ -66,6 +66,40 @@ namespace SteamPlayerCount.Tests
         }
 
         [Fact]
+        public void RemoveWhere_removes_only_matching_entries_and_raises_Changed_once()
+        {
+            var notFound1 = Guid.NewGuid();
+            var notFound2 = Guid.NewGuid();
+            var manual = Guid.NewGuid();
+            var store = new MatchStore(new Dictionary<Guid, MatchEntry>
+            {
+                { notFound1, new MatchEntry { Source = MatchSource.NotFound } },
+                { notFound2, new MatchEntry { Source = MatchSource.NotFound } },
+                { manual, new MatchEntry { AppId = 1, Source = MatchSource.Manual } },
+            });
+            var changes = 0;
+            store.Changed += (s, e) => changes++;
+
+            var removed = store.RemoveWhere(e => e.Source == MatchSource.NotFound);
+
+            Assert.Equal(2, removed);
+            Assert.Equal(new[] { manual }, store.Snapshot().Keys);
+            // One save of matches.json for the whole batch.
+            Assert.Equal(1, changes);
+        }
+
+        [Fact]
+        public void RemoveWhere_raises_no_Changed_when_nothing_matches()
+        {
+            var store = new MatchStore(new Dictionary<Guid, MatchEntry> { { Guid.NewGuid(), Entry(1) } });
+            var changes = 0;
+            store.Changed += (s, e) => changes++;
+
+            Assert.Equal(0, store.RemoveWhere(e => e.Source == MatchSource.NotFound));
+            Assert.Equal(0, changes);
+        }
+
+        [Fact]
         public void Snapshot_is_a_copy()
         {
             var id = Guid.NewGuid();
