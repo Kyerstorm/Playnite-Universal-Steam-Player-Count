@@ -11,10 +11,14 @@
         </Grid.RowDefinitions>
 
         <DockPanel Grid.Row="0">
-            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,10,0"
-                       Style="{DynamicResource BaseTextBlockStyle}"
-                       Text="{DynamicResource LOCSteamPlayerCountReviewFilter}" />
-            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+            <!-- Target names the text box for screen readers, and Alt plus the underlined letter
+                 (the "_" in the translated text) moves focus to it. AccessText reads the "_" even
+                 when the theme's Label template does not. -->
+            <Label DockPanel.Dock="Left" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"
+                   Target="{Binding ElementName=FilterBox}">
+                <AccessText Text="{DynamicResource LOCSteamPlayerCountReviewFilter}" />
+            </Label>
+            <TextBox x:Name="FilterBox" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
         </DockPanel>
 
         <CheckBox Grid.Row="1" Margin="0,10,0,10"

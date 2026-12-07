@@ -21,7 +21,7 @@
     <sys:String x:Key="LOCSteamPlayerCountMenuBulk">Nicht zugeordnete Spiele zuordnen</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuReview">Steam-Zuordnungen prüfen…</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewTitle">Steam-Zuordnungen</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">Filter</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">_Filter</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewOnlyAttention">Nur Spiele anzeigen, die einen Blick wert sind: nicht gefunden, noch nicht gesucht oder über einen ähnlichen Namen zugeordnet</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnGame">Spiel</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnLibrary">Bibliothek</sys:String>

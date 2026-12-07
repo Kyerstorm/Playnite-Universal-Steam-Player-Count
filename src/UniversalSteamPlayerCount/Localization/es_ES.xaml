@@ -21,7 +21,7 @@
     <sys:String x:Key="LOCSteamPlayerCountMenuBulk">Asociar los juegos sin asociar</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuReview">Revisar las asociaciones con Steam…</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewTitle">Asociaciones con Steam</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">Filtrar</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">_Filtrar</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewOnlyAttention">Mostrar solo los juegos que conviene revisar: no encontrados, aún no buscados o asociados por un nombre parecido</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnGame">Juego</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnLibrary">Biblioteca</sys:String>

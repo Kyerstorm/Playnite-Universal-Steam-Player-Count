@@ -20,7 +20,7 @@
     <sys:String x:Key="LOCSteamPlayerCountMenuBulk">Match unmatched games</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountMenuReview">Review Steam matches…</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewTitle">Steam matches</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">Filter</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewFilter">_Filter</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewOnlyAttention">Only show games worth a look: not found, not searched yet, or matched by a similar name</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnGame">Game</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnLibrary">Library</sys:String>
