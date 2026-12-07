@@ -17,7 +17,8 @@ namespace UniversalSteamPlayerCount
             matchFile = new MatchFile(dataPath, Clock, logError);
             Store = matchFile.Load();
             matchFile.Attach(Store);
-            Search = new SteamStoreSearchClient(http, new MinIntervalGate(SearchGap, Clock));
+            // The store of the user's Windows region, so games sold only there are found.
+            Search = new SteamStoreSearchClient(http, new MinIntervalGate(SearchGap, Clock), SteamRegion.Current());
             Resolver = new AppIdResolver(Store, Search, Clock, nonSteamMatchingEnabled);
             Counts = new PlayerCountService(Resolver, new SteamPlayerCountsClient(http), Clock);
             AutoMatcher = new BackgroundMatcher(Resolver, logError);

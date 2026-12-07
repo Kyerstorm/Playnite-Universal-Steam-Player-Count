@@ -45,7 +45,8 @@ namespace SteamPlayerCount.Core
         public static readonly TimeSpan NotFoundRetryAfter = TimeSpan.FromDays(30);
 
         // Raise when name matching finds more than before, so saved "not found" results are tried again.
-        public const int MatcherVersion = 2;
+        // 2: loose name matching. 3: the search uses the user's store region instead of always the US.
+        public const int MatcherVersion = 3;
 
         private static readonly Regex SteamLinkRegex = new Regex(
             @"https?://(?:store\.steampowered|steamcommunity)\.com/app/(\d+)",

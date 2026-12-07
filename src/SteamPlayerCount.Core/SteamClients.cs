@@ -26,15 +26,18 @@ namespace SteamPlayerCount.Core
 
     public sealed class SteamStoreSearchClient : ISteamSearch
     {
-        private const string UrlFormat = "https://store.steampowered.com/api/storesearch/?term={0}&cc=us&l=english";
+        // English names whatever the region: see SteamRegion.
+        private const string UrlFormat = "https://store.steampowered.com/api/storesearch/?term={0}&cc={1}&l=english";
 
         private readonly SteamHttp http;
         private readonly MinIntervalGate gate;
+        private readonly string countryCode;
 
-        public SteamStoreSearchClient(SteamHttp http, MinIntervalGate gate)
+        public SteamStoreSearchClient(SteamHttp http, MinIntervalGate gate, string countryCode = SteamRegion.Fallback)
         {
             this.http = http ?? throw new ArgumentNullException(nameof(http));
             this.gate = gate ?? throw new ArgumentNullException(nameof(gate));
+            this.countryCode = SteamRegion.CountryCode(countryCode);
         }
 
         public async Task<SearchOutcome> SearchAsync(string term, CancellationToken ct)
@@ -45,7 +48,7 @@ namespace SteamPlayerCount.Core
             }
 
             await gate.WaitAsync(ct).ConfigureAwait(false);
-            var url = string.Format(CultureInfo.InvariantCulture, UrlFormat, Uri.EscapeDataString(term));
+            var url = string.Format(CultureInfo.InvariantCulture, UrlFormat, Uri.EscapeDataString(term), countryCode);
             var result = await http.GetAsync(url, ct).ConfigureAwait(false);
             return SteamResponseParser.ParseSearch(result.StatusCode, result.Body);
         }

@@ -144,6 +144,17 @@ namespace SteamPlayerCount.Tests
         }
 
         [Fact]
+        public async Task Search_client_searches_the_given_store_region_with_english_names()
+        {
+            handler.Enqueue(HttpStatusCode.OK, @"{""items"":[]}");
+            var gate = new MinIntervalGate(TimeSpan.FromSeconds(1.5), new FakeClock(), (d, ct) => Task.CompletedTask);
+
+            await new SteamStoreSearchClient(Http(), gate, "de").SearchAsync("Prey", CancellationToken.None);
+
+            Assert.Equal("https://store.steampowered.com/api/storesearch/?term=Prey&cc=de&l=english", handler.Urls[0]);
+        }
+
+        [Fact]
         public async Task Search_client_reports_rate_limiting()
         {
             handler.Enqueue((HttpStatusCode)429, "");

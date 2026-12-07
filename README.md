@@ -32,7 +32,8 @@ In order, the first that applies:
 1. A match you chose by hand.
 2. A Steam store or community link in the game's links.
 3. A saved earlier search result.
-4. A search of the Steam store by name. An exact name match is accepted if
+4. A search of the Steam store by name, in the store of your Windows region
+   (with English names). An exact name match is accepted if
    exactly one Steam game has that name. If no Steam game has the exact name,
    a looser comparison is tried that ignores accents ("Pokémon"), a release
    year in brackets ("Tomb Raider (2013)"), edition suffixes ("Game of the Year

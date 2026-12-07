@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Games from other libraries are searched in the Steam store of your Windows
+  region instead of always the US store, so games sold only in your region are
+  found. Names are still compared in English. Games that were not found before
+  are searched once more.
+
 ## 1.1.0 (2026-10-13)
 
 - More games from other libraries get a count. When no Steam game has the exact
