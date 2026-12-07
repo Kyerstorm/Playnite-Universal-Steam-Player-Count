@@ -1,5 +1,10 @@
 # Universal Steam Player Count
 
+[![downloads](https://img.shields.io/github/downloads/Kyerstorm/Playnite-Universal-Steam-Player-Count/total?label=downloads&color=brightgreen)](https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/releases)
+[![release](https://img.shields.io/github/release-date/Kyerstorm/Playnite-Universal-Steam-Player-Count?label=release&color=brightgreen)](https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/releases/latest)
+[![last commit](https://img.shields.io/github/last-commit/Kyerstorm/Playnite-Universal-Steam-Player-Count?label=last%20commit&color=brightgreen)](https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/commits/main)
+[![license](https://img.shields.io/github/license/Kyerstorm/Playnite-Universal-Steam-Player-Count?label=license&color=brightgreen)](LICENSE)
+
 > [!NOTE]
 > **AI disclaimer:** This extension was written with the help of AI, and I am not completely
 > confident in it yet. I have reviewed everything, and to my knowledge it is fine. I will keep
