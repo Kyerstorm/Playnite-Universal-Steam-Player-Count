@@ -8,10 +8,10 @@
     <sys:String x:Key="LOCSteamPlayerCountStatusNoMatch">Este juego no está asociado a ningún juego de Steam.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountStatusNoData">Steam no tiene un número de jugadores para este juego.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountStatusUnavailable">No se ha podido conectar con Steam. Se volverá a intentar.</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Mostrar el número de jugadores de Steam para juegos de otras bibliotecas (GOG, Epic, etc.)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Mostrar también el número de jugadores en el panel superior (úsalo si tu tema no es compatible con la extensión)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Mostrar el número de jugadores dentro del tema (el tema debe ser compatible con la extensión)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Asociar con Steam en segundo plano los juegos recién añadidos (si no, un juego se asocia la primera vez que lo seleccionas)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Mostrar el número de jugadores de juegos de otras bibliotecas</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Mostrar el número de jugadores en el panel superior</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Mostrar el número de jugadores dentro del tema</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Asociar en segundo plano los juegos recién añadidos</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingClickPage">Al hacer clic en el número de jugadores, abrir</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountClickPageSteamDb">Gráficos de jugadores de SteamDB</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountClickPageSteamStore">Página de la tienda de Steam</sys:String>
@@ -44,4 +44,11 @@
     <sys:String x:Key="LOCSteamPlayerCountBulkResult">Asociación con Steam terminada: {0} asociados, {1} no encontrados, {2} con error.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountBulkRateLimited">La asociación con Steam se ha detenido porque Steam ha pedido menos solicitudes. {0} asociados, {1} no encontrados, {2} con error. Vuelve a ejecutarla más tarde.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountBulkNothing">No hay juegos sin asociar.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionDisplay">Dónde se muestra el número</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionMatching">Asociación</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControlHelp">Solo lo muestran los temas compatibles con esta extensión. Al desactivarlo se activa la opción del panel superior de abajo, para que el número siga visible; puedes volver a desactivarla.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItemHelp">Funciona con cualquier tema en el modo escritorio. Muestra un guion cuando no se puede conectar con Steam.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingClickPageHelp">Solo en el modo escritorio. En el modo pantalla completa no se puede hacer clic en el número.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp">Los juegos de GOG, Epic y otras bibliotecas se asocian a un juego de Steam por su enlace de Steam o por su nombre, en la tienda de Steam de tu región de Windows.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGamesHelp">Si no, un juego se asocia la primera vez que lo seleccionas. Se detiene durante la sesión si Steam pide menos solicitudes.</sys:String>
 </ResourceDictionary>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using Playnite.SDK;
 using Playnite.SDK.Data;
@@ -235,10 +236,12 @@ namespace UniversalSteamPlayerCount
         public void BeginEdit()
         {
             editingClone = Serialization.GetClone(Settings);
+            Settings.PropertyChanged += OnEditedSettingChanged;
         }
 
         public void CancelEdit()
         {
+            Settings.PropertyChanged -= OnEditedSettingChanged;
             // The clone has no runtime state; without this, cancelling would hide the count until the next selection.
             editingClone.CopyRuntimeStateFrom(Settings);
             Settings = editingClone;
@@ -246,8 +249,20 @@ namespace UniversalSteamPlayerCount
 
         public void EndEdit()
         {
+            Settings.PropertyChanged -= OnEditedSettingChanged;
             plugin.SavePluginSettings(Settings);
             plugin.OnSettingsSaved();
+        }
+
+        // Only while the settings dialog is open, so loading saved settings never changes them.
+        private void OnEditedSettingChanged(object sender, PropertyChangedEventArgs e)
+        {
+            // Without the theme element the count would show nowhere: offer the top panel instead.
+            // The user can untick it again, for example when another extension shows the count in the theme.
+            if (e.PropertyName == nameof(PluginSettings.EnableThemeControl) && !Settings.EnableThemeControl)
+            {
+                Settings.ShowTopPanelItem = true;
+            }
         }
 
         public bool VerifySettings(out List<string> errors)

@@ -8,10 +8,10 @@
     <sys:String x:Key="LOCSteamPlayerCountStatusNoMatch">Dieses Spiel ist keinem Steam-Spiel zugeordnet.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountStatusNoData">Steam hat für dieses Spiel keine Spielerzahl.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountStatusUnavailable">Steam ist nicht erreichbar. Die Spielerzahl wird erneut abgerufen.</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Steam-Spielerzahlen auch für Spiele aus anderen Bibliotheken anzeigen (GOG, Epic usw.)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Spielerzahl zusätzlich in der oberen Leiste anzeigen (falls das Theme die Erweiterung nicht unterstützt)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Spielerzahl im Theme anzeigen (das Theme muss die Erweiterung unterstützen)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Neu hinzugefügte Spiele im Hintergrund Steam zuordnen (sonst wird ein Spiel beim ersten Auswählen zugeordnet)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Spielerzahlen für Spiele aus anderen Bibliotheken anzeigen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Spielerzahl in der oberen Leiste anzeigen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Spielerzahl im Theme anzeigen</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Neu hinzugefügte Spiele im Hintergrund zuordnen</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingClickPage">Beim Klick auf die Spielerzahl öffnen</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountClickPageSteamDb">SteamDB-Spielerdiagramme</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountClickPageSteamStore">Steam-Shopseite</sys:String>
@@ -44,4 +44,11 @@
     <sys:String x:Key="LOCSteamPlayerCountBulkResult">Steam-Zuordnung abgeschlossen: {0} zugeordnet, {1} nicht gefunden, {2} fehlgeschlagen.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountBulkRateLimited">Die Steam-Zuordnung wurde angehalten, weil Steam weniger Anfragen verlangt hat. {0} zugeordnet, {1} nicht gefunden, {2} fehlgeschlagen. Später erneut ausführen.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountBulkNothing">Es gibt keine nicht zugeordneten Spiele.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionDisplay">Wo die Zahl angezeigt wird</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionMatching">Zuordnung</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControlHelp">Nur Themes, die diese Erweiterung unterstützen, zeigen sie an. Beim Ausschalten wird die Option für die obere Leiste unten eingeschaltet, damit die Zahl sichtbar bleibt; du kannst sie wieder ausschalten.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItemHelp">Funktioniert mit jedem Theme im Desktop-Modus. Zeigt einen Strich, wenn Steam nicht erreichbar ist.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingClickPageHelp">Nur im Desktop-Modus. Im Vollbildmodus kann die Zahl nicht angeklickt werden.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp">Spiele von GOG, Epic und anderen Bibliotheken werden über ihren Steam-Link oder ihren Namen einem Steam-Spiel zugeordnet, im Steam-Shop deiner Windows-Region.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGamesHelp">Sonst wird ein Spiel beim ersten Auswählen zugeordnet. Stoppt für die Sitzung, wenn Steam um weniger Anfragen bittet.</sys:String>
 </ResourceDictionary>

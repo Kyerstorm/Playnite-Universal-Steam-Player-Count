@@ -7,10 +7,10 @@
     <sys:String x:Key="LOCSteamPlayerCountStatusNoMatch">This game is not matched to a Steam game.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountStatusNoData">Steam has no player count for this game.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountStatusUnavailable">Steam could not be reached. The player count will be tried again.</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Show Steam player counts for games from other libraries (GOG, Epic and so on)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Also show the player count in the top panel (use this if your theme does not support the extension)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Show the player count inside the theme (the theme must support the extension)</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Match newly added games to Steam in the background (otherwise a game is matched when you first select it)</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatching">Show player counts for games from other libraries</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItem">Show the player count in the top panel</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControl">Show the player count inside the theme</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGames">Match newly added games in the background</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountSettingClickPage">When the player count is clicked, open</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountClickPageSteamDb">SteamDB player charts</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountClickPageSteamStore">Steam store page</sys:String>
@@ -43,4 +43,11 @@
     <sys:String x:Key="LOCSteamPlayerCountBulkResult">Steam matching finished: {0} matched, {1} not found, {2} failed.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountBulkRateLimited">Steam matching stopped because Steam asked for fewer requests. {0} matched, {1} not found, {2} failed. Run it again later.</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountBulkNothing">There are no unmatched games.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionDisplay">Where the count shows</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingsSectionMatching">Matching</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableThemeControlHelp">Only themes that support this extension show it. Turning this off turns on the top panel option below, so the count stays visible; you can turn that off again.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingShowTopPanelItemHelp">Works with any theme in Desktop mode. Shows a dash when Steam cannot be reached.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingClickPageHelp">Desktop mode only. In Fullscreen mode the count cannot be clicked.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp">Games from GOG, Epic and other libraries are matched to a Steam game by their Steam link or by name, in the Steam store of your Windows region.</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountSettingAutoMatchNewGamesHelp">Otherwise a game is matched the first time you select it. Stops for the session if Steam asks for fewer requests.</sys:String>
 </ResourceDictionary>

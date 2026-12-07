@@ -6,6 +6,9 @@
   region instead of always the US store, so games sold only in your region are
   found. Names are still compared in English. Games that were not found before
   are searched once more.
+- The settings page is grouped into "Where the count shows" and "Matching",
+  with a line of help under each option. Turning off the count inside the theme
+  turns on the top panel item, so the count stays visible.
 - New setting: choose what clicking the count opens, the SteamDB player charts
   (as before) or the game's Steam store page.
 - In Fullscreen mode the count is display only: it is no longer a stop for the

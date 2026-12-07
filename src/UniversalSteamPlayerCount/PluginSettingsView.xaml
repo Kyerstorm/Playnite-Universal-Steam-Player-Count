@@ -2,31 +2,56 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:core="clr-namespace:SteamPlayerCount.Core;assembly=SteamPlayerCount.Core">
+    <!-- Colors and fonts come from the user's theme (BaseTextBlockStyle, as in the review window).
+         Help text is full opacity on purpose: dimmed text loses contrast. Each help line is also
+         the control's screen-reader help text. Help lines are indented to the check box text. -->
     <StackPanel Margin="20">
-        <CheckBox IsChecked="{Binding Settings.EnableNonSteamMatching}"
-                  Content="{DynamicResource LOCSteamPlayerCountSettingEnableNonSteamMatching}" />
-        <CheckBox Margin="0,10,0,0"
-                  IsChecked="{Binding Settings.EnableThemeControl}"
-                  Content="{DynamicResource LOCSteamPlayerCountSettingEnableThemeControl}" />
-        <CheckBox Margin="0,10,0,0"
-                  IsChecked="{Binding Settings.ShowTopPanelItem}"
-                  Content="{DynamicResource LOCSteamPlayerCountSettingShowTopPanelItem}" />
-        <CheckBox Margin="0,10,0,0"
-                  IsChecked="{Binding Settings.AutoMatchNewGames}"
-                  Content="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGames}" />
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" FontWeight="SemiBold" Margin="0,0,0,8"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingsSectionDisplay}" />
+
+        <CheckBox IsChecked="{Binding Settings.EnableThemeControl}"
+                  Content="{DynamicResource LOCSteamPlayerCountSettingEnableThemeControl}"
+                  AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingEnableThemeControlHelp}" />
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="24,2,0,10"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingEnableThemeControlHelp}" />
+
+        <CheckBox IsChecked="{Binding Settings.ShowTopPanelItem}"
+                  Content="{DynamicResource LOCSteamPlayerCountSettingShowTopPanelItem}"
+                  AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingShowTopPanelItemHelp}" />
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="24,2,0,10"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingShowTopPanelItemHelp}" />
+
         <!-- The label names the combo box for screen readers. -->
-        <DockPanel Margin="0,15,0,0" LastChildFill="False">
+        <DockPanel LastChildFill="False">
             <Label DockPanel.Dock="Left" VerticalAlignment="Center" Padding="0" Margin="0,0,10,0"
                    Target="{Binding ElementName=ClickPageBox}"
                    Content="{DynamicResource LOCSteamPlayerCountSettingClickPage}" />
             <ComboBox x:Name="ClickPageBox" DockPanel.Dock="Left" MinWidth="200"
                       SelectedValuePath="Tag"
-                      SelectedValue="{Binding Settings.ClickPage}">
+                      SelectedValue="{Binding Settings.ClickPage}"
+                      AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingClickPageHelp}">
                 <ComboBoxItem Tag="{x:Static core:SteamPage.SteamDbCharts}"
                               Content="{DynamicResource LOCSteamPlayerCountClickPageSteamDb}" />
                 <ComboBoxItem Tag="{x:Static core:SteamPage.SteamStore}"
                               Content="{DynamicResource LOCSteamPlayerCountClickPageSteamStore}" />
             </ComboBox>
         </DockPanel>
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="0,4,0,10"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingClickPageHelp}" />
+
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" FontWeight="SemiBold" Margin="0,14,0,8"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingsSectionMatching}" />
+
+        <CheckBox IsChecked="{Binding Settings.EnableNonSteamMatching}"
+                  Content="{DynamicResource LOCSteamPlayerCountSettingEnableNonSteamMatching}"
+                  AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp}" />
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="24,2,0,10"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingEnableNonSteamMatchingHelp}" />
+
+        <CheckBox IsChecked="{Binding Settings.AutoMatchNewGames}"
+                  Content="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGames}"
+                  AutomationProperties.HelpText="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGamesHelp}" />
+        <TextBlock Style="{DynamicResource BaseTextBlockStyle}" TextWrapping="Wrap" Margin="24,2,0,10"
+                   Text="{DynamicResource LOCSteamPlayerCountSettingAutoMatchNewGamesHelp}" />
     </StackPanel>
 </UserControl>
