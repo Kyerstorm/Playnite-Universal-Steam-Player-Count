@@ -14,6 +14,7 @@ namespace SteamPlayerCount.Tests
         private sealed class FakeHandler : HttpMessageHandler
         {
             public readonly List<string> Urls = new List<string>();
+            public readonly List<string> UserAgents = new List<string>();
             public readonly Queue<Func<HttpResponseMessage>> Responses = new Queue<Func<HttpResponseMessage>>();
 
             public void Enqueue(HttpStatusCode status, string body)
@@ -29,6 +30,7 @@ namespace SteamPlayerCount.Tests
             protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
             {
                 Urls.Add(request.RequestUri.AbsoluteUri);
+                UserAgents.Add(request.Headers.UserAgent.ToString());
                 ct.ThrowIfCancellationRequested();
                 return Task.FromResult(Responses.Dequeue()());
             }
@@ -118,6 +120,26 @@ namespace SteamPlayerCount.Tests
 
             await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Http().GetAsync("https://example.invalid/a", cts.Token));
             Assert.Empty(delays);
+        }
+
+        [Fact]
+        public async Task Requests_name_the_extension_and_its_version()
+        {
+            handler.Enqueue(HttpStatusCode.OK, "{}");
+
+            await Http().GetAsync("https://example.test/", CancellationToken.None);
+
+            Assert.Equal(SteamHttp.UserAgent, handler.UserAgents[0]);
+        }
+
+        // The version comes from Directory.Build.props, shared with the extension, not a literal.
+        [Fact]
+        public void The_user_agent_carries_the_assembly_version()
+        {
+            var version = typeof(SteamHttp).Assembly.GetName().Version;
+
+            Assert.Equal("UniversalSteamPlayerCount/" + version.ToString(3), SteamHttp.UserAgent);
+            Assert.NotEqual(new Version(1, 0, 0, 0), version);
         }
 
         [Fact]

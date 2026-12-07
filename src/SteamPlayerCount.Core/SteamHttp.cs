@@ -23,6 +23,11 @@ namespace SteamPlayerCount.Core
         public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
         public static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
 
+        // "UniversalSteamPlayerCount/1.1.0". The version is the one in Directory.Build.props,
+        // shared by both assemblies, so a release only changes it in one place.
+        public static readonly string UserAgent =
+            "UniversalSteamPlayerCount/" + typeof(SteamHttp).Assembly.GetName().Version.ToString(3);
+
         private readonly HttpClient client;
         private readonly Func<TimeSpan, CancellationToken, Task> delay;
 
@@ -30,7 +35,7 @@ namespace SteamPlayerCount.Core
         {
             client = handler == null ? new HttpClient() : new HttpClient(handler);
             client.Timeout = RequestTimeout;
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("UniversalSteamPlayerCount/1.0");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
             this.delay = delay ?? Task.Delay;
         }
 
