@@ -2,8 +2,12 @@
                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:pn="clr-namespace:Playnite.SDK.Controls;assembly=Playnite.SDK">
-    <!-- No colors, fonts or sizes here: the hosting theme styles the button. -->
+    <!-- No colors, fonts or sizes here: the hosting theme styles the button.
+         In Fullscreen IsInteractive is False: no D-pad stop, no click, display only. -->
     <Button Visibility="{Binding ControlVisibility}"
+            Focusable="{Binding IsInteractive}"
+            IsTabStop="{Binding IsInteractive}"
+            IsHitTestVisible="{Binding IsInteractive}"
             Command="{Binding OpenSteamDbCommand}"
             Content="{Binding PlayerCountText}"
             ToolTip="{Binding StatusText}" />

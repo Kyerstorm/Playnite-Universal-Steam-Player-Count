@@ -6,6 +6,9 @@
   region instead of always the US store, so games sold only in your region are
   found. Names are still compared in English. Games that were not found before
   are searched once more.
+- In Fullscreen mode the count is display only: it is no longer a stop for the
+  controller and does not open a browser. Theme authors: see the new Fullscreen
+  section in [docs/theme-integration.md](docs/theme-integration.md).
 
 ## 1.1.0 (2026-10-13)
 

@@ -32,6 +32,11 @@ namespace UniversalSteamPlayerCount
                 viewAtCreation = api.MainView.ActiveDesktopView;
             }
 
+            // Fullscreen is driven by a controller: a focus stop whose only action opens a desktop
+            // browser would pull the user out of it. There the element only shows the number.
+            IsInteractive = api.ApplicationInfo.Mode == ApplicationMode.Desktop;
+            Focusable = IsInteractive;
+
             OpenSteamDbCommand = new RelayCommand(() => SteamLinks.OpenGraphs(appId, logger));
             DataContext = this;
 
@@ -46,6 +51,9 @@ namespace UniversalSteamPlayerCount
         public event PropertyChangedEventHandler PropertyChanged;
 
         public RelayCommand OpenSteamDbCommand { get; }
+
+        // False in Fullscreen mode: the button cannot take focus or be clicked.
+        public bool IsInteractive { get; }
 
         public string PlayerCountText
         {

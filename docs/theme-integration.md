@@ -33,7 +33,9 @@ takes no space for games that are not on Steam.
 
 - A `Button`. Its content is the current player count, formatted with the
   user's thousands separator (for example `495,050`).
-- Clicking it opens `https://steamdb.info/app/<appid>/graphs/` in the browser.
+- In Desktop mode, clicking it opens `https://steamdb.info/app/<appid>/graphs/`
+  in the browser. In Fullscreen mode it only shows the number; see
+  [Fullscreen themes](#fullscreen-themes).
 - Its tooltip names the Steam game the count belongs to, for example
   `495,050 playing on Steam: Dota 2`.
 - It sets no colors, fonts or sizes. It picks up the theme's own `Button` style
@@ -282,6 +284,43 @@ Then restart Playnite (themes load at startup) and check each setup:
 7. With both extensions disabled, the stat row has no "Playing Now" entry and
    `playnite.log` has no XAML error.
 
+## Fullscreen themes
+
+A Fullscreen theme hosts the element with the same name and the same bindings
+as a Desktop theme:
+
+```xml
+<ContentControl x:Name="SteamPlayerCount_PlayerCountControl" Focusable="False" />
+```
+
+Put it in `Views/GameDetails.xaml`, and in `Views/Main.xaml` if the theme shows
+details of the selected game on the main view.
+
+What is different from Desktop mode:
+
+- **Display only.** In Fullscreen the button cannot take focus and cannot be
+  clicked or activated. The D-pad skips it, so it never becomes a focus stop
+  whose only action opens a desktop browser. The theme does not need a focus
+  style for it. `Focusable="False"` on the `ContentControl` is still worth
+  keeping, so the host is not a stop either.
+- **No tooltip.** Nothing hovers in Fullscreen, so the tooltip naming the Steam
+  game is never seen. To show the name, bind a visible `TextBlock` to
+  `SteamName` (see [Drawing the number yourself](#drawing-the-number-yourself)).
+  The same goes for `PlayerCountStatusText`.
+- **No top panel fallback.** Playnite has no top panel in Fullscreen, so a
+  Fullscreen theme without the element shows no count at all, whatever the
+  user's settings.
+- **Readable at a distance.** The element inherits its font size from the
+  `ContentControl`. Set it from the theme's own size resources so it matches
+  the rest of the view at TV distance, for example
+  `FontSize="{DynamicResource FontSize}"` if the theme defines that key.
+
+Every copy of the element updates in Fullscreen mode; the Desktop rule about
+the active view does not apply there.
+
+This has been checked against the extension's code, not yet run in a
+Fullscreen theme.
+
 ## Things to know
 
 - The stat container starts collapsed and is made visible by the flag, while
@@ -293,8 +332,8 @@ Then restart Playnite (themes load at startup) and check each setup:
   values in all of them.
 - In Desktop mode each copy of the element only updates while the view it was
   created in is the active one, so a hidden view does not make requests.
-- Fullscreen themes can host the element with the same `x:Name`. That has not
-  been tested.
+- Fullscreen themes host the element with the same `x:Name`; see
+  [Fullscreen themes](#fullscreen-themes).
 - The element is a `Button`, so it follows the theme's button style. A theme
   that wants the number to look like plain text should style buttons inside
   that `ContentControl` accordingly, or draw the number itself (see above).
