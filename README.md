@@ -1,7 +1,9 @@
 # Universal Steam Player Count
 
 > [!NOTE]
-> **AI disclaimer:** I am not completely confident in this specific extension. I have reviewed everything to my knowledge us fine and i will refine this more as i find or get reported issues. You can treat this as humanely reviewed 
+> **AI disclaimer:** This extension was written with the help of AI, and I am not completely
+> confident in it yet. I have reviewed everything, and to my knowledge it is fine. I will keep
+> refining it as I find issues or they are reported. You can treat it as human-reviewed.
 
 A Playnite extension that shows how many people are playing the selected game on
 Steam right now. It works for Steam games and for games from other libraries
@@ -17,10 +19,14 @@ It is a successor to the player-count part of darklinkpower's
   you choose that in the extension settings.
   A theme without support shows nothing; see
   [docs/theme-integration.md](docs/theme-integration.md) to add it.
-- **Top panel (off by default):** turn on "Also show the player count in the
+- **Top panel (off by default):** turn on "Show the player count in the
   top panel" in the extension settings if your theme does not support the
   extension. It works on any theme. When Steam cannot be reached it shows a
   dash, with the reason in its tooltip.
+
+- **Fullscreen mode:** a Fullscreen theme that supports the extension shows
+  the count too. There it is display only: the controller does not stop on it
+  and it opens nothing.
 
 Hover over the count to see which Steam game it belongs to. The count is
 refreshed about every two minutes while the same game stays selected and
@@ -33,8 +39,9 @@ In order, the first that applies:
 1. A match you chose by hand.
 2. A Steam store or community link in the game's links.
 3. A saved earlier search result.
-4. A search of the Steam store by name, in the store of your Windows region
-   (with English names). An exact name match is accepted if
+4. A search of the Steam store by name, in the store of the country set in
+   Windows (Settings > Time & language > Language & region > Country or
+   region), with English names. An exact name match is accepted if
    exactly one Steam game has that name. If no Steam game has the exact name,
    a looser comparison is tried that ignores accents ("Pokémon"), a release
    year in brackets ("Tomb Raider (2013)"), edition suffixes ("Game of the Year
@@ -56,7 +63,14 @@ every game from another library with how it was matched (chosen by you, Steam
 link, same name, similar name, not found, not searched yet) and the Steam game
 it points to. It starts with the games worth a look: those not found, not
 searched yet, or matched by a similar name only. Select one or more rows and
-use the buttons to match, mark as not on Steam, or reset.
+use the buttons to match, mark as not on Steam, or reset. Every button and the
+filter box have an Alt shortcut (the underlined letter), and screen readers
+announce the count with the name of its Steam game.
+
+The extension settings have two maintenance buttons: **Search not-found games
+again** forgets every "not found" result and searches those games once more,
+and **Open the matches folder** opens the folder with `matches.json`, for
+example to copy it to another computer.
 
 A game is normally matched the first time you select it. Turn on "Match newly
 added games to Steam in the background" in the extension settings to have new

@@ -108,7 +108,7 @@ namespace SteamPlayerCount.Tests
         [InlineData("this is not json")]
         [InlineData("")]
         [InlineData(@"{""SchemaVersion"":1}")]
-        [InlineData(@"{""SchemaVersion"":2,""Entries"":[]}")]
+        [InlineData(@"{""SchemaVersion"":0,""Entries"":[]}")]
         [InlineData(@"{""Entries"":[]}")]
         public void An_unusable_file_is_set_aside_and_an_empty_store_is_used(string content)
         {
@@ -122,6 +122,41 @@ namespace SteamPlayerCount.Tests
             var aside = Path.Combine(directory, "matches.corrupt-20261005131415.json");
             Assert.True(File.Exists(aside));
             Assert.Equal(content, File.ReadAllText(aside));
+        }
+
+        [Fact]
+        public void A_file_from_a_newer_version_is_kept_and_never_overwritten()
+        {
+            var content = @"{""SchemaVersion"":2,""Entries"":[]}";
+            WriteRaw(content);
+            var file = File_();
+
+            var store = file.Load();
+            store.Set(Guid.NewGuid(), new MatchEntry { AppId = 1, Source = MatchSource.Manual, CheckedUtc = clock.UtcNow });
+
+            Assert.Empty(new MatchFile(directory, clock).Load().Snapshot());
+            Assert.False(file.Save(store));
+            Assert.Equal(content, File.ReadAllText(FilePath));
+            Assert.Equal(new[] { MatchFile.FileName }, Directory.GetFiles(directory).Select(Path.GetFileName).ToArray());
+        }
+
+        [Fact]
+        public void A_file_that_cannot_be_read_is_left_in_place_and_never_overwritten()
+        {
+            WriteRaw(@"{""SchemaVersion"":1,""Entries"":[]}");
+            var errors = 0;
+            var file = new MatchFile(directory, clock, (e, m) => errors++);
+            MatchStore store;
+            using (new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                store = file.Load();
+            }
+
+            Assert.Empty(store.Snapshot());
+            Assert.Equal(1, errors);
+            store.Set(Guid.NewGuid(), new MatchEntry { AppId = 1, Source = MatchSource.Manual, CheckedUtc = clock.UtcNow });
+            Assert.False(file.Save(store));
+            Assert.Equal(new[] { MatchFile.FileName }, Directory.GetFiles(directory).Select(Path.GetFileName).ToArray());
         }
 
         [Fact]

@@ -10,5 +10,6 @@
             IsHitTestVisible="{Binding IsInteractive}"
             Command="{Binding OpenSteamDbCommand}"
             Content="{Binding PlayerCountText}"
-            ToolTip="{Binding StatusText}" />
+            ToolTip="{Binding StatusText}"
+            AutomationProperties.Name="{Binding StatusText}" />
 </pn:PluginUserControl>

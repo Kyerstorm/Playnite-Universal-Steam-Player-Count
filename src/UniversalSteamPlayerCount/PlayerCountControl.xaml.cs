@@ -46,6 +46,18 @@ namespace UniversalSteamPlayerCount
                 Show,
                 e => logger.Error(e, "Could not get the Steam player count"),
                 () => settings.Settings.EnableThemeControl && InActiveView() && CountRequester.AppWindowOnScreen(api));
+
+            // A running refresh timer keeps a control alive after Playnite drops it, and it would
+            // go on publishing an old game's count. Only a control on screen asks Steam.
+            Unloaded += (s, e) => requester.Stop();
+            Loaded += (s, e) =>
+            {
+                // A first load comes before Playnite sets the game; that is not a reason to clear the count.
+                if (GameContext != null)
+                {
+                    Refresh();
+                }
+            };
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

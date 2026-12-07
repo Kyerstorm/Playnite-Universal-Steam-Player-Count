@@ -1,9 +1,31 @@
 AddonId: UniversalSteamPlayerCount_aa33d12d-49ed-42b6-86eb-d96efe1ccbb3
 Type: Generic
+InstallerManifestUrl: https://raw.githubusercontent.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/main/manifests/installer.yaml
+ShortDescription: Shows how many people are playing the selected game on Steam right now, also for games from other libraries.
+Description: |-
+    Shows how many people are playing the selected game on Steam right now. Works for Steam games and for games from other libraries (GOG, Epic and so on) that also exist on Steam.
+
+    - The count appears inside Desktop and Fullscreen themes that support the extension, or in the top panel on any theme.
+    - Non-Steam games are matched by a Steam link in the game's links or by name, in the Steam store of your country. You can correct any match by hand, and a review window lists how every game is matched.
+    - Click the count to open the game's SteamDB player charts or its Steam store page (your choice).
+    - No Steam account or API key is used.
+    - English, Spanish, German and French.
+
+    Theme authors: the count, a short form ("495K"), the Steam name and a status are available as bindings. See the theme integration guide in the repository.
 Name: Universal Steam Player Count
 Author: Kyerstorm
-ShortDescription: Shows how many people are playing the selected game on Steam right now, also for games from other libraries.
-Description: Shows how many people are playing the selected game on Steam right now. Works for Steam games and for games from other libraries (GOG, Epic and so on) that also exist on Steam. The count appears inside themes that support the extension, or in the top panel on any theme. No Steam account or API key is used.
-InstallerManifestUrl: https://raw.githubusercontent.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/main/manifests/installer.yaml
+Tags: ["Steam", "Player Count", "Players", "SteamDB", "Statistics", "Top Panel", "Theme Integration", "Fullscreen"]
 SourceUrl: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count
 IconUrl: https://raw.githubusercontent.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/main/src/UniversalSteamPlayerCount/icon.png
+Links:
+  GitHub: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count
+  Issues Tracker: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/issues
+  Releases: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/releases
+  Theme integration: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/blob/main/docs/theme-integration.md
+FaqTopics:
+  - Name: I installed it but see no count
+    Answer: Your theme may not support the extension yet. Open the extension settings and turn on "Show the player count in the top panel"; it works on any theme.
+  - Name: A game from another library has no count or the wrong one
+    Answer: Right-click the game, open Steam Player Count and choose "Match to Steam game..." to pick the Steam game yourself, or "Mark as not on Steam". Main menu > Extensions > Steam Player Count > Review Steam matches lists every game and how it is matched.
+  - Name: Does it need my Steam account?
+    Answer: No. It uses Steam's public store search and player count service. No account, login or API key is used.

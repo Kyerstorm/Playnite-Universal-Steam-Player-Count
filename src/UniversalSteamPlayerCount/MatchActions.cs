@@ -16,6 +16,9 @@ namespace UniversalSteamPlayerCount
     {
         public const string BulkNotificationId = "SteamPlayerCount-bulk-match";
 
+        // How long the "Match to Steam game" dialog waits for one search.
+        private static readonly TimeSpan InteractiveSearchTimeout = TimeSpan.FromSeconds(8);
+
         private readonly IPlayniteAPI api;
         private readonly Func<PluginServices> services;
         private readonly Action afterChange;
@@ -165,8 +168,14 @@ namespace UniversalSteamPlayerCount
                     return options;
                 }
 
+                // The dialog waits for this, so it gets a deadline; without one a slow Steam could
+                // hold Playnite for two full request timeouts.
                 var search = services().Search;
-                var outcome = Task.Run(() => search.SearchAsync(term, CancellationToken.None)).GetAwaiter().GetResult();
+                SearchOutcome outcome;
+                using (var deadline = new CancellationTokenSource(InteractiveSearchTimeout))
+                {
+                    outcome = Task.Run(() => search.SearchAsync(term, deadline.Token)).GetAwaiter().GetResult();
+                }
                 foreach (var candidate in outcome.Candidates)
                 {
                     if (string.Equals(candidate.Type, StrictNameMatcher.AppType, StringComparison.OrdinalIgnoreCase))
@@ -174,6 +183,10 @@ namespace UniversalSteamPlayerCount
                         options.Add(new GenericItemOption(candidate.Name, candidate.AppId.ToString(CultureInfo.InvariantCulture)));
                     }
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                logger.Warn("Steam search took too long for " + term);
             }
             catch (Exception e)
             {
@@ -237,11 +250,14 @@ namespace UniversalSteamPlayerCount
             var failed = 0;
             var rateLimited = false;
 
+            // The library is read here, on the caller's thread: a library update could change it
+            // while the progress worker enumerates it. Deciding what needs a search never asks Steam.
+            var s = services();
+            var games = api.Database.Games.ToList().Select(GameInfoFactory.From).Where(s.Resolver.NeedsSearch).ToList();
+
             var options = new GlobalProgressOptions(Loc("LOCSteamPlayerCountBulkProgress"), true) { IsIndeterminate = false };
             api.Dialogs.ActivateGlobalProgress(async progress =>
             {
-                var s = services();
-                var games = api.Database.Games.Select(GameInfoFactory.From).Where(s.Resolver.NeedsSearch).ToList();
                 total = games.Count;
                 progress.ProgressMaxValue = games.Count;
 

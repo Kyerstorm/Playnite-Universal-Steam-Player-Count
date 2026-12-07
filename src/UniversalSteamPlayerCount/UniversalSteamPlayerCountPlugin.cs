@@ -51,10 +51,23 @@ namespace UniversalSteamPlayerCount
             services = new Lazy<PluginServices>(() => new PluginServices(
                 GetPluginUserDataPath(),
                 () => SettingsViewModel.Settings.EnableNonSteamMatching,
-                (e, message) => logger.Error(e, message)));
+                LogError));
         }
 
         public override Guid Id { get; } = Guid.Parse("aa33d12d-49ed-42b6-86eb-d96efe1ccbb3");
+
+        // The core library reports some problems without an exception.
+        private static void LogError(Exception e, string message)
+        {
+            if (e == null)
+            {
+                logger.Error(message);
+            }
+            else
+            {
+                logger.Error(e, message);
+            }
+        }
 
         public PluginSettingsViewModel SettingsViewModel { get; }
 
@@ -162,17 +175,26 @@ namespace UniversalSteamPlayerCount
         {
             try
             {
-                if (watcher != null)
-                {
-                    // A count is shown for one game, not for a multi-selection.
-                    var games = args.NewValue;
-                    watcher.Show(games != null && games.Count == 1 && games[0] != null ? GameInfoFactory.From(games[0]) : null);
-                }
+                ShowInTopPanel(args.NewValue);
             }
             catch (Exception e)
             {
                 logger.Error(e, "OnGameSelected failed");
             }
+        }
+
+        // Only the top panel item shows this requester's count: with the item off it asks Steam nothing.
+        // A count is shown for one game, not for a multi-selection.
+        private void ShowInTopPanel(IEnumerable<Game> selection)
+        {
+            if (watcher == null)
+            {
+                return;
+            }
+
+            var games = selection == null ? new List<Game>() : selection.ToList();
+            var single = games.Count == 1 && games[0] != null && SettingsViewModel.Settings.ShowTopPanelItem;
+            watcher.Show(single ? GameInfoFactory.From(games[0]) : null);
         }
 
         public override IEnumerable<TopPanelItem> GetTopPanelItems()
@@ -298,6 +320,16 @@ namespace UniversalSteamPlayerCount
 
         public void OnSettingsSaved()
         {
+            // The top panel item may just have been turned on or off.
+            try
+            {
+                ShowInTopPanel(PlayniteApi.MainView.SelectedGames);
+            }
+            catch (Exception e)
+            {
+                logger.Error(e, "Could not update the top panel item");
+            }
+
             RefreshAll();
         }
 
@@ -341,6 +373,8 @@ namespace UniversalSteamPlayerCount
                     ? NoCountText
                     : CountFormatter.Full(lastResult.PlayerCount, CultureInfo.CurrentCulture);
                 topPanelItem.Title = StatusText.For(PlayniteApi.Resources, lastResult);
+                // The tooltip sentence, so a screen reader says more than a bare number.
+                System.Windows.Automation.AutomationProperties.SetName(topPanelText, topPanelItem.Title);
             }
 
             topPanelItem.Visible = show;

@@ -75,19 +75,30 @@ namespace SteamPlayerCount.Core
                 return new MatchStore();
             }
 
-            string json = null;
+            string json;
             try
             {
                 json = File.ReadAllText(FilePath);
             }
             catch (Exception e)
             {
-                logError(e, "Could not read " + FilePath);
+                // Often only locked for a moment (antivirus, a sync tool). The file may be fine:
+                // leave it where it is and never overwrite it this session.
+                savingDisabled = true;
+                logError(e, "Could not read " + FilePath + "; saving is disabled for this session");
+                return new MatchStore();
             }
 
             MatchFileData data;
-            if (json == null ||
-                !Json.TryDeserialize(json, out data) ||
+            if (Json.TryDeserialize(json, out data) && data.SchemaVersion > CurrentSchemaVersion)
+            {
+                // Written by a newer version of the extension: keep it for when that version is back.
+                savingDisabled = true;
+                logError(null, FilePath + " is from a newer version of the extension; saving is disabled for this session");
+                return new MatchStore();
+            }
+
+            if (data == null ||
                 data.SchemaVersion != CurrentSchemaVersion ||
                 data.Entries == null)
             {

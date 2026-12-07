@@ -1,5 +1,17 @@
 AddonId: UniversalSteamPlayerCount_aa33d12d-49ed-42b6-86eb-d96efe1ccbb3
 Packages:
+  - Version: 2.0.0
+    RequiredApiVersion: 6.17.0
+    ReleaseDate: 2026-12-07
+    PackageUrl: https://github.com/Kyerstorm/Playnite-Universal-Steam-Player-Count/releases/download/v2.0/UniversalSteamPlayerCount_aa33d12d-49ed-42b6-86eb-d96efe1ccbb3_2_0_0.pext
+    Changelog:
+      - Searches the Steam store of the country set in Windows instead of always the US store
+      - New setting to choose what clicking the count opens, SteamDB charts or the Steam store page
+      - Settings page grouped with help text, and buttons to search not-found games again and open the matches folder
+      - Display-only count in Fullscreen mode
+      - Screen reader names for the count and Alt shortcuts in the review window
+      - The match dialog no longer freezes Playnite while Steam is slow
+      - matches.json is no longer set aside when it is only locked for a moment
   - Version: 1.1.0
     RequiredApiVersion: 6.17.0
     ReleaseDate: 2026-10-13
