@@ -86,21 +86,27 @@
             <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center"
                        Style="{DynamicResource BaseTextBlockStyle}"
                        Text="{Binding SummaryText}" />
-            <!-- Docked right to left: the first one ends up rightmost. -->
-            <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="12,4" IsCancel="True"
-                    Content="{DynamicResource LOCSteamPlayerCountReviewClose}" />
+            <!-- Docked right to left: the first one ends up rightmost.
+                 The texts are the game menu's with an "_" for Alt+letter. They have their own keys so the
+                 game menu is not changed, and each language picks letters that do not clash with Filter. -->
+            <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="12,4" IsCancel="True">
+                <AccessText Text="{DynamicResource LOCSteamPlayerCountReviewClose}" />
+            </Button>
             <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="12,4"
                     Command="{Binding ResetCommand}"
-                    CommandParameter="{Binding SelectedItems, ElementName=RowsList}"
-                    Content="{DynamicResource LOCSteamPlayerCountMenuReset}" />
+                    CommandParameter="{Binding SelectedItems, ElementName=RowsList}">
+                <AccessText Text="{DynamicResource LOCSteamPlayerCountReviewReset}" />
+            </Button>
             <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="12,4"
                     Command="{Binding ExcludeCommand}"
-                    CommandParameter="{Binding SelectedItems, ElementName=RowsList}"
-                    Content="{DynamicResource LOCSteamPlayerCountMenuExclude}" />
+                    CommandParameter="{Binding SelectedItems, ElementName=RowsList}">
+                <AccessText Text="{DynamicResource LOCSteamPlayerCountReviewExclude}" />
+            </Button>
             <Button DockPanel.Dock="Right" Margin="10,0,0,0" Padding="12,4"
                     Command="{Binding MatchCommand}"
-                    CommandParameter="{Binding SelectedItems, ElementName=RowsList}"
-                    Content="{DynamicResource LOCSteamPlayerCountMenuMatch}" />
+                    CommandParameter="{Binding SelectedItems, ElementName=RowsList}">
+                <AccessText Text="{DynamicResource LOCSteamPlayerCountReviewMatch}" />
+            </Button>
         </DockPanel>
     </Grid>
 </UserControl>

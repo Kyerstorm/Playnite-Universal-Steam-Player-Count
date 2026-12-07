@@ -28,7 +28,10 @@
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnSteamGame">Steam game</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnAppId">App ID</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewSummary">{0} of {1} games shown</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountReviewClose">Close</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewClose">_Close</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewMatch">_Match to Steam game…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewExclude">Mark as _not on Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewReset">_Reset Steam match</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindSteamLibrary">Steam library</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindManual">Chosen by you</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindExcluded">Marked as not on Steam</sys:String>

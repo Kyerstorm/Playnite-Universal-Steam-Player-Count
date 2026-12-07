@@ -29,7 +29,10 @@
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnSteamGame">Jeu Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnAppId">ID d'application</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewSummary">{0} jeux affichés sur {1}</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountReviewClose">Fermer</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewClose">F_ermer</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewMatch">_Associer à un jeu Steam…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewExclude">Marquer comme a_bsent de Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewReset">_Réinitialiser l'association Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindSteamLibrary">Bibliothèque Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindManual">Choisi par vous</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindExcluded">Marqué comme absent de Steam</sys:String>

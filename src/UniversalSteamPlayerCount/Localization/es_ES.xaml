@@ -29,7 +29,10 @@
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnSteamGame">Juego de Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewColumnAppId">ID de aplicación</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountReviewSummary">Se muestran {0} de {1} juegos</sys:String>
-    <sys:String x:Key="LOCSteamPlayerCountReviewClose">Cerrar</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewClose">_Cerrar</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewMatch">_Asociar a un juego de Steam…</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewExclude">Marcar como _no disponible en Steam</sys:String>
+    <sys:String x:Key="LOCSteamPlayerCountReviewReset">_Restablecer la asociación con Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindSteamLibrary">Biblioteca de Steam</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindManual">Elegido por ti</sys:String>
     <sys:String x:Key="LOCSteamPlayerCountKindExcluded">Marcado como no disponible en Steam</sys:String>
